@@ -457,7 +457,12 @@ final class MovementRepository {
 	 */
 	public function movement_slots( string $from_gmt, string $to_gmt, ?int $item_id = null ): array {
 		$item = $item_id ?? 0;
-		$sql  = $this->wpdb->prepare(
+
+		if ( $this->is_sqlite() ) {
+			return $this->movement_slots_portable( $from_gmt, $to_gmt, $item );
+		}
+
+		$sql = $this->wpdb->prepare(
 			"SELECT TIMESTAMPDIFF( MINUTE, '1970-01-01 00:00:00', created_at ) DIV 15 AS slot,
 				COALESCE( SUM( CASE WHEN delta > 0 THEN delta ELSE 0 END ), 0 ) AS in_sum,
 				COALESCE( SUM( CASE WHEN delta < 0 THEN -delta ELSE 0 END ), 0 ) AS out_sum,
@@ -492,6 +497,78 @@ final class MovementRepository {
 		}
 
 		return $slots;
+	}
+
+	/**
+	 * Whether WordPress runs on the SQLite Database Integration (WordPress Playground, the wp.org Live Preview).
+	 * Its MySQL emulation lacks TIMESTAMPDIFF, DIV and GROUP_CONCAT ... SEPARATOR.
+	 *
+	 * @since 1.0.1
+	 */
+	private function is_sqlite(): bool {
+		return ( defined( 'DB_ENGINE' ) && 'sqlite' === DB_ENGINE ) || is_a( $this->wpdb, 'WP_SQLite_DB' );
+	}
+
+	/**
+	 * Same result as movement_slots(), for SQLite: reads the range's rows in time order and folds them into
+	 * 15-minute slots in PHP. Only used on SQLite, where sites are small demos.
+	 *
+	 * @since 1.0.1
+	 *
+	 * @param string $from_gmt Range start, inclusive (`Y-m-d H:i:s`, UTC).
+	 * @param string $to_gmt   Range end, exclusive (`Y-m-d H:i:s`, UTC).
+	 * @param int    $item     Item id, 0 for all items.
+	 * @return list<array{slot: int, in: Quantity, out: Quantity, in_count: int, out_count: int, last_after: Quantity|null}> Oldest first.
+	 *
+	 * @throws DatabaseException When the read fails.
+	 */
+	private function movement_slots_portable( string $from_gmt, string $to_gmt, int $item ): array {
+		$sql = $this->wpdb->prepare(
+			'SELECT created_at, delta, stock_after FROM %i WHERE created_at >= %s AND created_at < %s AND ( %d = 0 OR item_id = %d ) ORDER BY created_at ASC, id ASC',
+			$this->table(),
+			$from_gmt,
+			$to_gmt,
+			$item,
+			$item
+		);
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- prepared via $this->wpdb->prepare() above; the sniff only recognises the $wpdb global by name.
+		$rows = $this->wpdb->get_results( $sql, ARRAY_A );
+		QueryGuard::check( $this->wpdb, 'Could not read stock movement totals' );
+
+		$utc   = new DateTimeZone( 'UTC' );
+		$slots = array();
+
+		foreach ( (array) $rows as $row ) {
+			$slot  = intdiv( ( new DateTimeImmutable( (string) $row['created_at'], $utc ) )->getTimestamp(), 900 );
+			$delta = Quantity::from_string( (string) $row['delta'] );
+			$sign  = $delta->compare( Quantity::zero() );
+
+			if ( ! isset( $slots[ $slot ] ) ) {
+				$slots[ $slot ] = array(
+					'slot'       => $slot,
+					'in'         => Quantity::zero(),
+					'out'        => Quantity::zero(),
+					'in_count'   => 0,
+					'out_count'  => 0,
+					'last_after' => null,
+				);
+			}
+
+			if ( $sign > 0 ) {
+				$slots[ $slot ]['in'] = $slots[ $slot ]['in']->add( $delta );
+				++$slots[ $slot ]['in_count'];
+			} elseif ( $sign < 0 ) {
+				$slots[ $slot ]['out'] = $slots[ $slot ]['out']->subtract( $delta );
+				++$slots[ $slot ]['out_count'];
+			}
+
+			if ( 0 !== $item ) {
+				$slots[ $slot ]['last_after'] = Quantity::from_string( (string) $row['stock_after'] );
+			}
+		}//end foreach
+
+		return array_values( $slots );
 	}
 
 	/**
