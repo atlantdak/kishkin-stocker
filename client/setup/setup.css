@@ -1,0 +1,47 @@
+/*
+ * Stocker setup wizard: a full-screen page with its own minimal header, no admin menu. Colour follows the admin colour
+ * scheme through the shared tokens; the recipe table reuses the product panel's styles.
+ */
+.stocker-setup { margin: 0; background: #f0f0f1; color: #1d2327; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif; }
+.stocker-setup-app { --ks-s-1: 4px; --ks-s-2: 8px; --ks-s-3: 12px; --ks-s-4: 16px; --ks-s-5: 20px; --ks-s-6: 24px; --ks-s-8: 32px; --ks-s-10: 48px; }
+.stocker-setup-app,
+.stocker-setup-app .stocker-product-panel { --ks-accent: var(--wp-admin-theme-color, #3858e9); --ks-text: #1d2327; --ks-text-muted: #646970; --ks-border: #c3c4c7; --ks-surface: #fff; --ks-surface-muted: #f6f7f7; --ks-accent-tint: #eef1fd; }
+.ks-wizard { max-width: 880px; margin-inline: auto; padding-block: var(--ks-s-8); padding-inline: var(--ks-s-4); display: grid; gap: var(--ks-s-5); }
+.ks-wizard__header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--ks-s-3); }
+.ks-wizard__header h1 { display: flex; align-items: center; gap: var(--ks-s-3); margin: 0; font-size: 23px; line-height: 30px; font-weight: 600; }
+.ks-wizard__logo { flex: none; width: 48px; height: 48px; }
+.ks-wizard__header { align-items: center; }
+.ks-wizard__steps { display: flex; flex-wrap: wrap; gap: var(--ks-s-2) var(--ks-s-5); list-style: none; margin: 0; padding: 0; color: #646970; }
+.ks-wizard__steps .is-current { color: #1d2327; font-weight: 600; }
+.ks-wizard__body { background: #fff; border: 1px solid #c3c4c7; padding: var(--ks-s-6); }
+.ks-wizard__step { display: grid; gap: var(--ks-s-4); }
+.ks-wizard__step h2 { margin: 0; font-size: 18px; line-height: 24px; }
+.ks-wizard__step p { margin: 0; max-width: 70ch; }
+.ks-wizard__step .description { color: #646970; }
+.ks-wizard__table { width: 100%; border-collapse: collapse; }
+.ks-wizard__table th { text-align: start; padding-block: var(--ks-s-1); padding-inline: var(--ks-s-2); font-weight: 600; }
+.ks-wizard__table td { padding-block: var(--ks-s-2); padding-inline: var(--ks-s-2); vertical-align: top; }
+.ks-wizard__table .components-input-control__label,
+.ks-wizard__table .components-base-control__label { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); }
+/* The visually hidden label of a table cell's select still takes a flex gap; without it the select lines up with the text inputs. */
+.ks-wizard__table .components-select-control .components-flex { gap: 0; }
+@media (max-width: 600px) {
+	.ks-wizard__body { padding: var(--ks-s-4); }
+	.ks-wizard__table thead { display: none; }
+	.ks-wizard__table, .ks-wizard__table tbody { display: block; }
+	.ks-wizard__table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ks-s-2) var(--ks-s-3); padding-block: var(--ks-s-3); border-block-end: 1px solid #dcdcde; }
+	.ks-wizard__table td { display: block; padding: 0; }
+	.ks-wizard__table td:first-child { grid-column: 1 / -1; }
+	.ks-wizard__table td[data-label]::before { content: attr(data-label); display: block; font-size: 12px; color: #646970; margin-block-end: 2px; }
+}
+.ks-wizard__actions-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-4); }
+.ks-wizard__picker { display: grid; gap: var(--ks-s-2); justify-items: start; max-width: 480px; }
+/* The combobox root has no class of its own in WordPress 7.1: stretch whatever wraps it, not the link below. */
+.ks-wizard__picker > :not(.components-button) { width: 100%; }
+/* Recipe lines, "Add material" and the "You can make" summary: the form rhythm (16px) between them. */
+.ks-wizard__recipe { padding: 0; display: flex; flex-direction: column; align-items: stretch; gap: var(--ks-s-4); }
+.ks-wizard__links { margin: 0; padding-inline-start: var(--ks-s-5); list-style: disc; display: grid; gap: var(--ks-s-1); }
+.ks-wizard__footer { display: flex; justify-content: space-between; gap: var(--ks-s-3); }
+.ks-wizard .ks-field-error, .ks-dialog-actions + .ks-field-error { color: #b32d2e; }
+.ks-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-s-2); margin-block-start: var(--ks-s-4); }
+.stocker-setup .ks-field-error { color: #b32d2e; }

@@ -1,0 +1,43 @@
+.ks-setup__text { margin: 0; max-width: 60ch; }
+
+.ks-setup__list { margin: 0; padding-block: var(--ks-s-4); padding-inline: var(--ks-s-8) var(--ks-s-4); list-style: decimal; display: grid; gap: var(--ks-s-2); }
+
+/* Overview (design v2 §3.1): two labelled zones, "Stock now" and "Movement". */
+.ks-overview { display: grid; gap: var(--ks-s-8); }
+.ks-overview__zone { display: grid; gap: var(--ks-s-4); min-width: 0; }
+.stocker-app .ks-overview__zone-title { margin: 0; font: var(--ks-t-h2); color: var(--ks-text); }
+.ks-overview__zone-filters { font-weight: 400; color: var(--ks-text-muted); }
+
+/* Header filters: 32px toolbar controls next to the title action. */
+.ks-page-header__actions:has(.ks-overview__filters) { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2); }
+.ks-overview__filters { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2); }
+.stocker-app .ks-overview__filters .ks-select { min-height: 32px; height: 32px; max-width: 220px; border-radius: var(--ks-r-control); }
+
+/* KPI cards: current state, the whole card is the link. */
+.ks-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--ks-s-4); margin: 0; padding: 0; list-style: none; }
+.ks-kpi { margin: 0; min-width: 0; }
+.stocker-app .ks-kpi__link { display: grid; gap: var(--ks-s-1); height: 100%; box-sizing: border-box; padding: var(--ks-s-4); background: var(--ks-surface); border: 1px solid var(--ks-border); border-radius: var(--ks-r-card); color: var(--ks-text); text-decoration: none; }
+.stocker-app .ks-kpi__link:hover { border-color: var(--ks-accent); }
+.stocker-app .ks-kpi__link:hover .ks-kpi__label { color: var(--ks-accent); }
+.stocker-app .ks-kpi__link:focus { outline: none; box-shadow: none; }
+.stocker-app .ks-kpi__link:focus-visible { border-color: var(--ks-accent); box-shadow: 0 0 0 1px var(--ks-accent); }
+.ks-kpi__label { font: var(--ks-t-meta); color: var(--ks-text-muted); overflow-wrap: anywhere; }
+.ks-kpi__value { font-size: 28px; line-height: 36px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.ks-kpi__value--amber { color: var(--ks-tone-warning-ink); }
+.ks-kpi__value--red { color: var(--ks-tone-error-ink); }
+
+/* Card table cells: In stock with the muted threshold under it. */
+.ks-overview__stock { display: inline-grid; justify-items: end; gap: 2px; }
+.ks-overview__threshold { display: block; font-size: 12px; line-height: 16px; color: var(--ks-text-muted); white-space: nowrap; }
+
+@media (max-width: 782px) {
+	.ks-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ks-s-3); }
+	.ks-kpi__value { font-size: 22px; line-height: 28px; }
+	.ks-overview { gap: var(--ks-s-6); }
+	.ks-page-header__actions:has(.ks-overview__filters) { width: 100%; }
+	.ks-overview__filters { flex: 1 1 100%; }
+	.stocker-app .ks-overview__filters .ks-select { flex: 1 1 140px; max-width: none; }
+}
+
+/* The store-wide note above Needs restocking and Products limited (they ignore Period and Material). */
+.ks-overview__scope { margin: 0 0 var(--ks-s-2); font-size: 12px; }

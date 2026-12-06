@@ -1,0 +1,23 @@
+.stocker-boot-fallback {
+	max-width: 640px;
+	margin-block: var(--ks-s-3);
+	padding-block: var(--ks-s-2);
+	padding-inline: var(--ks-s-4);
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-inline-start: 4px solid #d63638;
+	/* Revealed only if the app has not replaced it after 5 s (visibility change, not motion). */
+	opacity: 0;
+	animation: ks-boot-reveal 0s linear 5s forwards;
+}
+
+.no-js .stocker-boot-fallback {
+	opacity: 1;
+	animation: none;
+}
+
+@keyframes ks-boot-reveal {
+	to {
+		opacity: 1;
+	}
+}

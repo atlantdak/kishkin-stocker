@@ -1,0 +1,29 @@
+/* Copied from docs/design/stocker-admin-prototype-v2.html Part B "Dialog (S8)" (preview, segmented control,
+   field row), logical properties kept. */
+
+.ks-adjust-overlay { align-items: flex-start; }
+.ks-adjust-overlay .ks-adjust { margin-block-start: 10vh; }
+.ks-adjust__sub { margin-block: 0 var(--ks-s-4); }
+.ks-adjust__body { display: grid; gap: var(--ks-s-4); }
+.ks-field { display: grid; gap: 6px; align-content: start; min-width: 0; }
+.ks-label { font: 500 13px/20px var(--ks-font); }
+.ks-field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 170px), 1fr)); gap: var(--ks-s-4); }
+.ks-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--ks-s-2); padding-block: var(--ks-s-3); padding-inline: var(--ks-s-4); border-radius: 4px; background: var(--ks-surface-muted); }
+.ks-preview__label, .ks-preview__from { color: var(--ks-text-muted); }
+.ks-preview__to { font: 600 20px/24px var(--ks-font); }
+.ks-preview__msg { flex-basis: 100%; font: var(--ks-t-meta); }
+.ks-preview.is-warning { background: var(--ks-tone-warning-tint); }
+.ks-preview.is-warning .ks-preview__to, .ks-preview.is-warning .ks-preview__msg { color: var(--ks-tone-warning-ink); }
+.ks-preview.is-error { background: var(--ks-tone-error-tint); }
+.ks-preview.is-error .ks-preview__to, .ks-preview.is-error .ks-preview__msg { color: var(--ks-tone-error-ink); }
+.ks-preview .ks-pill { margin-inline-start: var(--ks-s-1); }
+/* Segmented control: WP-style group, selected state in the WP accent, not black (design v2 §1.12). */
+.ks-segmented { display: flex; flex-wrap: wrap; padding: 2px; gap: 2px; border-radius: var(--ks-r-control); box-shadow: inset 0 0 0 1px var(--ks-border-control); max-width: 100%; }
+.ks-segmented button { flex: 1 1 auto; border: 0; background: transparent; min-height: 36px; padding-inline: 12px; border-radius: var(--ks-r-control); cursor: pointer; color: var(--ks-text); font: 500 13px/20px var(--ks-font); }
+.ks-segmented button[aria-pressed="true"] { background: var(--ks-accent); color: #fff; }
+.ks-segmented button:hover:not([aria-pressed="true"]):not(:disabled) { color: var(--ks-accent); }
+.ks-segmented button:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--ks-accent), inset 0 0 0 3px #fff; }
+.ks-dialog-actions__reason { margin-inline-end: auto; align-self: center; font: var(--ks-t-meta); color: var(--ks-text-muted); }
+@media (max-width: 600px) {
+	.ks-adjust-overlay .ks-adjust { margin-block-start: 0; }
+}

@@ -1,0 +1,261 @@
+/* Rule groups below are copied verbatim from docs/design/stocker-admin-prototype-v2.html Part B (logical
+   properties kept). `.ks-reason*` from the "Timeline" group is not repeated here: shell.css (Task 13) already
+   ships an adapted version. The prototype's manual `[dir="rtl"] .ks-gauge__ticklabel` overrides are dropped
+   (fix round 1): rtlcss already negates `translateX()` when it builds admin-rtl.css, so the manual override
+   double-flipped the mirror under the real WordPress RTL pipeline. */
+
+.ks-link { color: var(--ks-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; background: none; border: 0; padding: 0; cursor: pointer; font: inherit; }
+.ks-link:hover { color: var(--ks-accent-hover); }
+.ks-link--plain { text-decoration: none; }
+.ks-link--plain:hover { text-decoration: underline; }
+
+.ks-grid-overview { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--ks-s-5); align-items: start; }
+.ks-detail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: var(--ks-s-5); align-items: start; }
+
+/* ---- Pills (tones) ---- */
+.ks-pill {
+	display: inline-flex; align-items: center; gap: 6px; box-sizing: border-box; min-height: 20px; padding-block: 2px; padding-inline: 8px;
+	border-radius: var(--ks-r-pill); font: var(--ks-t-meta); font-weight: 500; white-space: nowrap;
+	background: var(--ks-tone-neutral-tint); color: var(--ks-tone-neutral-ink);
+}
+.ks-pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ks-tone-neutral-mark); flex: none; }
+.ks-pill--success { background: var(--ks-tone-success-tint); color: var(--ks-tone-success-ink); }
+.ks-pill--success::before { background: var(--ks-tone-success-mark); }
+.ks-pill--warning { background: var(--ks-tone-warning-tint); color: var(--ks-tone-warning-ink); }
+.ks-pill--warning::before { background: var(--ks-tone-warning-mark); }
+.ks-pill--error { background: var(--ks-tone-error-tint); color: var(--ks-tone-error-ink); }
+.ks-pill--error::before { background: var(--ks-tone-error-mark); border-radius: 1px; transform: rotate(45deg); }
+.ks-pill--info { background: var(--ks-tone-info-tint); color: var(--ks-tone-info-ink); }
+.ks-pill--info::before { background: var(--ks-tone-info-mark); }
+.ks-pill--outline { background: transparent; box-shadow: inset 0 0 0 1px var(--ks-border); }
+.ks-pill--outline::before { display: none; }
+.ks-pill__qty { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* ---- Stock gauge with reorder tick (signature) ---- */
+.ks-gauge { position: relative; height: 6px; border-radius: 3px; background: var(--ks-track); min-width: 72px; margin-block: 4px; }
+.ks-gauge__fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 3px; background: var(--ks-tone-success-mark); }
+.ks-gauge--warning .ks-gauge__fill { background: var(--ks-tone-warning-mark); }
+.ks-gauge--error .ks-gauge__fill { background: var(--ks-tone-error-mark); }
+.ks-gauge__tick { position: absolute; inset-block: -4px; width: 2px; margin-inline-start: -1px; background: var(--ks-tick); border-radius: 1px; }
+.ks-gauge--lg { height: 10px; border-radius: 5px; margin-block: var(--ks-s-2) var(--ks-s-6); }
+.ks-gauge--lg .ks-gauge__fill { border-radius: 5px; }
+.ks-gauge--lg .ks-gauge__tick { inset-block: -5px; }
+.ks-gauge__ticklabel {
+	position: absolute; inset-block-start: 18px; transform: translateX(-50%); white-space: nowrap;
+	font: var(--ks-t-meta); color: var(--ks-text-muted);
+}
+.ks-gauge__ticklabel.is-end { transform: translateX(-100%); }
+
+/* ---- "Limits" tag on the bottleneck row of a recipe ---- */
+.ks-limits-tag { font: var(--ks-t-label); color: var(--ks-accent); box-shadow: inset 0 0 0 1px var(--ks-accent); border-radius: var(--ks-r-control); padding-inline: 4px; white-space: nowrap; }
+
+.ks-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ks-tone-neutral-mark); flex: none; }
+.ks-dot--warning { background: var(--ks-tone-warning-mark); }
+.ks-dot--error { background: var(--ks-tone-error-mark); border-radius: 1px; transform: rotate(45deg) scale(.9); }
+
+/* Attention list */
+.ks-list { list-style: none; margin: 0; padding: 0; }
+.ks-list > li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(80px, 120px) auto auto; gap: var(--ks-s-3); align-items: center; min-height: var(--ks-row-2); padding-block: var(--ks-s-2); padding-inline: var(--ks-s-4); border-block-end: 1px solid var(--ks-border); }
+.ks-list > li:last-child { border-block-end: 0; }
+.ks-list__name { font-weight: 500; overflow-wrap: anywhere; }
+.ks-list__sub { font: var(--ks-t-meta); color: var(--ks-text-muted); }
+.ks-list__qty { text-align: end; }
+
+/* Timeline */
+.ks-timeline { list-style: none; margin: 0; padding: 0; }
+.ks-timeline > li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: var(--ks-s-3); padding-block: var(--ks-s-3); padding-inline: var(--ks-s-4); border-block-end: 1px solid var(--ks-border); align-items: start; }
+.ks-timeline > li:last-child { border-block-end: 0; }
+.ks-timeline > li.is-new { background: var(--ks-tone-success-tint); }
+.ks-timeline__what { font-weight: 500; overflow-wrap: anywhere; }
+.ks-timeline__when { font: var(--ks-t-meta); color: var(--ks-text-muted); overflow-wrap: anywhere; }
+.ks-delta { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 500; }
+.ks-delta--plus { color: var(--ks-tone-success-ink); }
+.ks-delta--minus { color: var(--ks-tone-error-ink); }
+.ks-delta small { display: block; font: var(--ks-t-meta); color: var(--ks-text-muted); }
+
+/* ---- Skeletons (B7) ---- */
+.ks-skel { display: block; background: var(--ks-track); border-radius: 4px; }
+.ks-skel--line { height: 12px; }
+.ks-skel--title { height: 16px; width: 40%; }
+.ks-skel--num { height: 30px; width: 56px; }
+.ks-skel--row { height: 20px; }
+@media (prefers-reduced-motion: no-preference) {
+	.ks-skel { background: linear-gradient(90deg, var(--ks-track) 0%, #f8f8f8 40%, var(--ks-track) 80%); background-size: 300% 100%; animation: ks-shimmer 1.4s ease-in-out infinite; }
+	@keyframes ks-shimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
+	.ks-spin { animation: ks-rot .8s linear infinite; }
+	@keyframes ks-rot { to { transform: rotate(360deg); } }
+	.ks-segmented button { transition: background-color .12s, color .12s, box-shadow .12s; }
+	.ks-btn.is-busy { animation: ks-busy 2.5s linear infinite; }
+	@keyframes ks-busy { to { background-position: -100% 0; } }
+	.ks-progress i { transition: width .3s; }
+	.ks-snack { animation: ks-in .16s ease-out; }
+	@keyframes ks-in { from { transform: translateY(8px); opacity: 0; } }
+}
+.ks-progress { height: 4px; border-radius: 2px; background: var(--ks-track); overflow: hidden; }
+.ks-progress i { display: block; height: 100%; background: var(--ks-accent); }
+
+/* Stock card */
+.ks-stock__big { font: var(--ks-t-hero-num); font-variant-numeric: tabular-nums; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+.ks-stock__big small { font: 400 15px/20px var(--ks-font); color: var(--ks-text-muted); }
+.ks-dl { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--ks-s-2) var(--ks-s-4); margin: 0; }
+.ks-dl dt { color: var(--ks-text-muted); }
+.ks-dl dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ks-dl .is-strong { font-weight: 600; color: var(--ks-text); }
+.ks-usedin > li { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* Sticky save bar (B10) */
+.ks-savebar { position: sticky; border-block-start: 1px solid var(--ks-border); inset-block-end: 0; z-index: 10; margin-block-start: var(--ks-s-5); margin-inline: 0; padding-block: var(--ks-s-3); padding-inline: var(--ks-s-5); background: var(--ks-surface); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ks-s-2) var(--ks-s-3); }
+.ks-savebar__status { display: inline-flex; align-items: center; gap: var(--ks-s-2); font-weight: 500; }
+.ks-savebar__status .ks-dot { background: var(--ks-tone-warning-mark); }
+.ks-savebar__status.is-saved { color: var(--ks-tone-success-ink); font-weight: 400; }
+.ks-savebar__status.is-saved svg { width: 18px; height: 18px; fill: currentColor; }
+.ks-savebar__actions { display: flex; gap: var(--ks-s-2); margin-inline-start: auto; }
+
+.ks-skel-row { display: grid; grid-template-columns: minmax(0, 1fr) 90px; gap: var(--ks-s-4); align-items: center; }
+.ks-dot--warning { background: var(--ks-tone-warning-mark); }
+
+/* A table is white on the admin grey with no card around it (UX §9 rule 3); screens that still wrap it in a card
+   (`.ks-table-card`) lend it their frame instead of doubling the border. */
+.ks-table-card { border: 0; background: none; }
+.ks-items-table { min-width: 0; }
+/* WP_List_Table's anatomy (UX §9 rule 3): status links and search on the top row, the tablenav (bulk actions, filters,
+   count) above the table, and the white bordered table itself; pagination below it. */
+.ks-items-table .dataviews-wrapper { background: transparent; height: auto; }
+.ks-list-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ks-s-2) var(--ks-s-4); margin-block-end: var(--ks-s-2); }
+.ks-list-top > .ks-views { margin: 0; }
+.ks-list-top .dataviews-search { margin-inline-start: auto; }
+/* The search box is a BaseControl wrapper: wide enough for a placeholder such as "Search by material name". */
+:is(.ks-list-top, .ks-tablenav) > .components-base-control { min-width: 280px; max-width: 100%; }
+.stocker-app .ks-tablenav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2) var(--ks-s-3); height: auto; margin: 0 0 var(--ks-s-2); padding: 0; }
+.stocker-app .ks-tablenav .actions { float: none; display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2); margin: 0; padding: 0; }
+.stocker-app .ks-tablenav .displaying-num { margin: 0; margin-inline-start: auto; color: var(--ks-text-muted); }
+.stocker-app .ks-tablenav .displaying-num { display: block; }
+.ks-daterange { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2) var(--ks-s-3); }
+.ks-daterange__field { display: inline-flex; align-items: center; gap: var(--ks-s-2); }
+.ks-list-body { background: var(--ks-surface); border: 1px solid var(--ks-border); border-radius: 0; min-width: 0; }
+/* The list layout (phones) names each value: DataViews hides the field labels from sight, which leaves a row of bare numbers. */
+.ks-items-table .dataviews-view-list__fields { display: flex; flex-wrap: wrap; gap: 2px var(--ks-s-4); }
+.ks-items-table .dataviews-view-list__field { display: inline-flex; gap: var(--ks-s-1); align-items: baseline; }
+.ks-items-table .dataviews-view-list__field-label { position: static !important; clip: auto !important; clip-path: none !important; width: auto !important; height: auto !important; margin: 0 !important; overflow: visible !important; color: var(--ks-text-muted); }
+.ks-status { font-weight: 600; }
+.ks-status--low { color: var(--ks-tone-warning-ink); }
+.ks-status--out { color: var(--ks-tone-error-ink); }
+.stocker-app .ks-views { float: none; margin: 0; }
+.ks-cell-title { font-weight: 500; color: var(--ks-accent); text-decoration: none; overflow-wrap: anywhere; }
+.ks-cell-title:hover { text-decoration: underline; color: var(--ks-accent-hover); }
+.ks-stockcell { display: grid; gap: 2px; min-width: 110px; max-width: 160px; }
+/* DataViews' table layout sizes columns by content (`table-layout: auto` + a `width: 1%` "shrink to fit" hint
+   on every non-primary <col>, plus a `min-width: 15ch` floor and `white-space: nowrap` on every cell's content
+   wrapper). With real content that combination can make the table wider than the card at normal desktop
+   widths: it then only fits by scrolling inside DataViews' own internal container, which leaves the last
+   column sitting right behind the sticky Actions column instead of visible. Take over column sizing with an
+   explicit, always-fits-the-card layout instead: `table-layout: fixed` plus a percentage per <col> (checked
+   against real content at 900-1960px; `!important` is needed because DataViews' own `<col>`/wrapper rules
+   have higher selector specificity than a same-depth override). The primary title column keeps its own
+   ellipsis truncation (`.dataviews-title-field`, excluded below); every other column may wrap, and loses the
+   15ch minimum that would otherwise still force overflow inside its now-narrower, fixed width. */
+/* Components' table (bulk actions, so a checkbox <col>, plus row actions). Stocker's own columns sum to 80%:
+   4 + 24 + 12 + 8 + 9 + 9 + 14 (checkbox, Name, In stock, Status, Used in, Reorder at, actions: Receive, Adjust and the
+   menu sit side by side). The remaining 20% is left to add-on columns. DataViews gives every <col> without a rule `width: 1%`, which would squeeze an add-on column
+   to a few pixels, so every Stock items <col> is reset to `auto` at zero specificity (`:where()`) and the explicit
+   widths below still win. Scoped to `.ks-items-table--items` (set by the screen), not to a column: users can hide any
+   non-primary column, so a column-based `:has()` anchor would drop the scope with it. */
+:where(.ks-items-table--items .dataviews-view-table) col { width: auto !important; }
+.ks-items-table .dataviews-view-table__col-checkbox { width: 4% !important; }
+.ks-items-table--items .dataviews-view-table__col-first-data { width: 24% !important; }
+.ks-items-table .dataviews-view-table__col-stock { width: 12% !important; }
+.ks-items-table .dataviews-view-table__col-stock_state { width: 8% !important; }
+.ks-items-table .dataviews-view-table__col-products_count { width: 9% !important; }
+.ks-items-table .dataviews-view-table__col-low_stock { width: 9% !important; }
+.ks-items-table .dataviews-view-table__col-actions { width: 10% !important; }
+.ks-items-table--items .dataviews-view-table__col-actions { width: 14% !important; }
+/* History's table (`empty` actions, so DataViews renders no checkbox or actions <col>): the primary "When"
+   column reuses `col-first-data` (27% here, scoped to `.ks-items-table--history`); these size the remaining columns, summing to 100% with it. */
+.ks-items-table--history .dataviews-view-table__col-first-data { width: 27% !important; }
+.ks-items-table .dataviews-view-table__col-item_name { width: 22% !important; }
+.ks-items-table .dataviews-view-table__col-reason { width: 12% !important; }
+.ks-items-table .dataviews-view-table__col-delta { width: 10% !important; }
+.ks-items-table .dataviews-view-table__col-stock_after { width: 12% !important; }
+.ks-items-table .dataviews-view-table__col-order_id { width: 8% !important; }
+.ks-items-table .dataviews-view-table__col-user_name { width: 9% !important; }
+/* Header labels wrap inside their column instead of running into the neighbouring header. */
+.ks-items-table .dataviews-view-table thead th,
+.ks-items-table .dataviews-view-table .dataviews-view-table-header-button,
+.ks-items-table .dataviews-view-table .dataviews-view-table-header {
+	white-space: normal;
+	overflow-wrap: anywhere;
+}
+.ks-items-table .dataviews-view-table__cell-content-wrapper:not(.dataviews-title-field) {
+	white-space: normal;
+	min-width: 0;
+	max-width: none;
+}
+.ks-reason-cell { display: inline-flex; align-items: center; gap: var(--ks-s-2); }
+
+/* ---- Products (S4) ---- */
+.ks-can-make { font-size: 15px; }
+.ks-inline-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.ks-updating { display: inline-flex; align-items: center; gap: 6px; }
+.ks-spin { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ks-tone-info-tint); border-block-start-color: var(--ks-tone-info-mark); }
+@media (prefers-reduced-motion: no-preference) {
+	.ks-spin { animation: ks-rot 0.8s linear infinite; }
+	@keyframes ks-rot { to { transform: rotate(360deg); } }
+}
+.ks-breakdown { display: grid; gap: var(--ks-s-4); min-width: min(560px, 100%); }
+
+/* ---- Responsive ---- */
+@media (max-width: 1100px) {
+	.ks-detail { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1080px) {
+	.ks-grid-overview { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 782px) {
+	.ks-grid-overview .ks-card { overflow-x: auto; }
+	.ks-table th, .ks-table td { padding-inline: var(--ks-s-2); }
+	.ks-list > li { grid-template-columns: minmax(0, 1fr) auto; }
+	.ks-list .ks-gauge-col { grid-column: 1 / -1; grid-row: 2; }
+	.ks-list .ks-list__act { grid-row: 1; grid-column: 2; }
+	.ks-list .ks-list__qty { grid-row: 3; grid-column: 1 / -1; text-align: start; }
+}
+@media (max-width: 600px) {
+	.ks-meter__row { grid-template-columns: minmax(0, 1fr) 44px; gap: 4px 12px; }
+	.ks-meter__bar { grid-column: 1 / -1; grid-row: 2; }
+	.ks-meter__row .ks-meter__val { grid-row: 1; grid-column: 2; }
+	.ks-savebar__actions { flex: 1 1 auto; justify-content: flex-end; }
+	.ks-timeline > li { grid-template-columns: 32px minmax(0, 1fr); }
+	.ks-timeline .ks-delta { grid-column: 2; text-align: start; }
+	.ks-delta small { display: inline; margin-inline-start: 6px; }
+}
+
+/* Checkboxes (owner fix 2026-11-14): the WP admin look everywhere in Stocker and its add-ons: a white box with a grey
+   border, #2271b1 when checked or mixed with a white mark, and a full 2px focus ring outside the box. */
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input[type="checkbox"] {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	margin: 0;
+	border: 1px solid #8c8f94;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: none;
+}
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input-container {
+	width: 16px;
+	height: 16px;
+	overflow: visible;
+}
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input[type="checkbox"]:is(:checked, :indeterminate, [aria-checked="mixed"]) {
+	border-color: #2271b1;
+	background: #2271b1;
+}
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input[type="checkbox"]:focus,
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input[type="checkbox"]:focus-visible {
+	outline: 2px solid transparent;
+	box-shadow: 0 0 0 1px #fff, 0 0 0 3px #2271b1;
+}
+:is(.stocker-app, .stocker-product-panel) .components-checkbox-control__input-container svg {
+	fill: #fff;
+	color: #fff;
+	pointer-events: none;
+}

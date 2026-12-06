@@ -1,0 +1,62 @@
+/* Settings screen (design v2 §2.1): section cards on the Settings tab, the Tools rows, the Import modal. `.ks-progress` and `.ks-dl` are defined in `components/display.css`. */
+.ks-help { font: var(--ks-t-meta); color: var(--ks-text-muted); margin: 0; }
+.ks-log { margin: 0; padding: 0; list-style: none; font: var(--ks-t-meta); display: grid; gap: 4px; }
+.ks-log li { display: flex; justify-content: space-between; gap: var(--ks-s-3); margin: 0; }
+
+/* Settings tab: label above, control, help below (§1.11); one column, max 480px for text, 640px for help. */
+.ks-settings-form { padding-block-end: var(--ks-s-2); }
+.ks-settings-field { margin: 0; padding: 0; border: 0; min-width: 0; max-width: 640px; }
+.ks-settings-label { display: block; padding: 0; font-weight: 600; font-size: 13px; }
+legend.ks-settings-label { margin-block-end: var(--ks-s-2); }
+.ks-settings-radios .components-radio-control__group-wrapper,
+.ks-settings-radios .components-v-stack { gap: var(--ks-s-2); }
+.ks-settings-example { margin: 0; padding-block: var(--ks-s-2); padding-inline: var(--ks-s-3); background: var(--ks-ground); border-radius: var(--ks-r-control); font: var(--ks-t-meta); color: var(--ks-text-muted); }
+.ks-settings-check { display: inline-flex; align-items: center; gap: var(--ks-s-2); }
+.ks-settings-check input { margin: 0; }
+.ks-settings-error { margin-block: var(--ks-s-4) 0; }
+/* Sticky save bar: floats at the bottom of the viewport while the form is dirty; one frame, never inside a card. */
+.ks-settings-form .ks-savebar { position: sticky; inset-block-end: 0; border: 1px solid var(--ks-border); border-radius: var(--ks-r-card); box-shadow: 0 -4px 12px rgb(0 0 0 / 8%); }
+
+/* Email alerts: one read-only line per alert, separated by dividers (no frame inside the card). */
+.ks-email-rows { margin: 0; padding: 0; list-style: none; }
+.ks-email-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2) var(--ks-s-4); margin: 0; padding-block: var(--ks-s-3); }
+.ks-email-row:first-child { padding-block-start: 0; }
+.ks-email-row + .ks-email-row { border-block-start: 1px solid var(--ks-divider); }
+.ks-email-row__text { display: grid; gap: 2px; flex: 1 1 280px; min-width: 0; }
+.ks-email-row__state { font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.ks-email-row__link { white-space: nowrap; }
+
+/* Data section. */
+.ks-data__lead { margin: 0; }
+.ks-data__check { display: inline-flex; align-items: center; gap: var(--ks-s-2); font-weight: 600; }
+.ks-data .description, .ks-data__lead { margin: 0; max-width: 640px; }
+.ks-data__gate { margin: 0; display: grid; gap: var(--ks-s-2); padding-block: var(--ks-s-3); padding-inline: var(--ks-s-4); background: var(--ks-ground); border-radius: var(--ks-r-card); }
+.ks-data__gate p { margin: 0; padding: 0; }
+.ks-data__gate .ks-mono { display: inline-block; padding: var(--ks-s-1) var(--ks-s-2); background: var(--ks-surface); border-radius: var(--ks-r-control); overflow-wrap: anywhere; }
+
+/* Tools tab: WooCommerce › Status › Tools rows inside one card; the card frame is the table frame. */
+.ks-tools__table { width: 100%; border-collapse: collapse; }
+.ks-tools__table tr + tr > * { border-block-start: 1px solid var(--ks-divider); }
+.ks-tools__table th, .ks-tools__table td { box-sizing: border-box; padding-block: var(--ks-s-4); padding-inline: var(--ks-s-4); vertical-align: top; }
+.ks-tools__text { text-align: start; font-weight: 400; width: 100%; }
+.ks-tools__name { display: block; margin-block-end: 2px; font-weight: 600; }
+.ks-tools__text .ks-help { max-width: 640px; }
+.ks-tools__text > * + .ks-tools__result, .ks-tools__text > .ks-field-error, .ks-tools__text > .components-notice { margin-block-start: var(--ks-s-2); }
+.ks-tools__result { max-width: 640px; }
+.ks-tools__action { text-align: end; white-space: nowrap; }
+.ks-tools__form { display: flex; gap: var(--ks-s-2); justify-content: flex-end; align-items: center; }
+.ks-tools__form .components-base-control { width: 140px; }
+
+/* Import modal. */
+.ks-import__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-2); justify-content: flex-end; }
+.ks-import__reason { margin-inline-end: auto; }
+.ks-import-modal .ks-import label, .ks-import-modal .ks-import label.components-input-control__label.components-input-control__label { text-transform: none; font-size: 13px; font-weight: 600; }
+.ks-import__file { font-size: 13px; }
+.ks-import__file::file-selector-button { margin-inline-end: var(--ks-s-2); min-height: 32px; padding-block: 0; padding-inline: var(--ks-s-3); border: 1px solid var(--ks-accent); border-radius: var(--ks-r-control); background: var(--ks-surface); color: var(--ks-accent); font: inherit; cursor: pointer; }
+
+@media (max-width: 782px) {
+	.ks-tools__table tr { display: grid; }
+	.ks-tools__table tr + tr > td { border-block-start: 0; }
+	.ks-tools__table td { padding-block-start: 0; text-align: start; white-space: normal; }
+	.ks-tools__form { justify-content: flex-start; }
+}

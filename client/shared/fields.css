@@ -1,0 +1,190 @@
+/*
+ * One field style (UX §9 rule 4): every text input, number input, select and combobox is 36px tall with a 2px radius and
+ * the same control border, and a select carries exactly one chevron, drawn at the inline end. The label sits above the
+ * control and help text below it (the `BaseControl` markup does this). Scoped to the same roots and portaled overlays as
+ * the tokens, so the screens, modals, settings, the setup wizard and the product panel match.
+ *
+ * `@wordpress/components` sets its 40px size through single-class emotion rules, hence the doubled class names below.
+ */
+.stocker-app,
+.stocker-product-panel,
+.stocker-setup-app,
+body.stocker-admin,
+.ks-create-modal,
+.ks-adjust-overlay,
+.ks-copy-overlay,
+.ks-apply-overlay {
+	--ks-field-h: 36px;
+	--ks-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' width='20' height='20'%3E%3Cpath d='M17.5 11.6 12 16l-5.5-4.4.9-1.1 4.6 3.8 4.6-3.8z' fill='%231e1e1e'/%3E%3C/svg%3E");
+}
+
+/* @wordpress/components inputs. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(.components-text-control__input, .components-input-control__input, .components-select-control__input, .components-combobox-control__input):is(.components-text-control__input, .components-input-control__input, .components-select-control__input, .components-combobox-control__input) {
+	min-height: var(--ks-field-h);
+	height: var(--ks-field-h);
+	box-sizing: border-box;
+	font: var(--ks-t-body);
+	line-height: normal;
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(.components-text-control__input, .components-input-control__input):is(.components-text-control__input, .components-input-control__input) {
+	padding-block: 0;
+	padding-inline: var(--ks-s-3);
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-text-control__input[type] {
+	border: 1px solid var(--ks-border-control);
+	border-radius: var(--ks-r-control);
+	box-shadow: none;
+}
+
+/* The rule above outranks core's :focus ring, so restore the §1.3 inset ring here. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-text-control__input[type]:focus {
+	border-color: var(--ks-accent);
+	box-shadow: inset 0 0 0 1px var(--ks-accent);
+	outline: 2px solid transparent;
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-input-control__container.components-input-control__container {
+	min-height: var(--ks-field-h);
+	height: var(--ks-field-h);
+	border-radius: var(--ks-r-control);
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-input-control__backdrop.components-input-control__backdrop {
+	border-radius: var(--ks-r-control);
+	border-color: var(--ks-border-control);
+}
+
+/* A SelectControl draws its own chevron in the suffix slot; the select itself only reserves room for it. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-select-control__input.components-select-control__input {
+	padding-block: 0;
+	padding-inline-start: var(--ks-s-3);
+	padding-inline-end: var(--ks-s-8);
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-input-control__suffix {
+	align-self: center;
+}
+
+/* Native controls the plugin renders itself (the list tablenav, date ranges): the same look, one chevron. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(select.ks-select, input.ks-input) {
+	box-sizing: border-box;
+	height: var(--ks-field-h);
+	min-height: var(--ks-field-h);
+	margin: 0;
+	padding-block: 0;
+	padding-inline: var(--ks-s-3);
+	font: var(--ks-t-body);
+	color: var(--ks-text);
+	background-color: var(--ks-surface);
+	border: 1px solid var(--ks-border-control);
+	border-radius: var(--ks-r-control);
+	box-shadow: none;
+	max-width: 100%;
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	select.ks-select {
+	appearance: none;
+	background-image: var(--ks-chevron);
+	background-repeat: no-repeat;
+	background-position: right var(--ks-s-2) center;
+	padding-inline-end: var(--ks-s-8);
+}
+
+[dir="rtl"] :is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin) select.ks-select {
+	background-position: left var(--ks-s-2) center;
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(select.ks-select, input.ks-input):focus {
+	border-color: var(--ks-accent);
+	box-shadow: inset 0 0 0 1px var(--ks-accent);
+	outline: 2px solid transparent;
+}
+
+.ks-input--narrow {
+	width: 120px;
+}
+
+/* Buttons beside fields share the field height, so a row of control + button lines up. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	.components-button.is-next-40px-default-size.is-next-40px-default-size {
+	min-height: var(--ks-field-h);
+	height: var(--ks-field-h);
+}
+
+/*
+ * Plain HTML controls on the screens (the add-ons' forms, the settings tables) get the same look as the components.
+ * The type list sits in `:where()` so this base rule stays below the `:focus` and invalid rules further down.
+ */
+:is(.stocker-app, .stocker-setup-app)
+	:where(input:not([type="checkbox"], [type="radio"], [type="file"], [type="hidden"], [type="submit"], [type="button"], [type="range"], [type="color"]), select):not([class*="components-"]):not(.ks-select):not(.ks-input) {
+	box-sizing: border-box;
+	height: var(--ks-field-h);
+	min-height: var(--ks-field-h);
+	margin: 0;
+	padding-block: 0;
+	padding-inline: var(--ks-s-3);
+	font: var(--ks-t-body);
+	color: var(--ks-text);
+	background-color: var(--ks-surface);
+	border: 1px solid var(--ks-border-control);
+	border-radius: var(--ks-r-control);
+	box-shadow: none;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+:is(.stocker-app, .stocker-setup-app) select:not([class*="components-"]):not(.ks-select):not(.ks-input) {
+	appearance: none;
+	background-image: var(--ks-chevron);
+	background-repeat: no-repeat;
+	background-position: right var(--ks-s-2) center;
+	padding-inline-end: var(--ks-s-8);
+}
+
+[dir="rtl"] :is(.stocker-app, .stocker-setup-app) select:not([class*="components-"]):not(.ks-select):not(.ks-input) {
+	background-position: left var(--ks-s-2) center;
+}
+
+:is(.stocker-app, .stocker-setup-app) textarea:not([class*="components-"]) {
+	box-sizing: border-box;
+	padding-block: var(--ks-s-2);
+	padding-inline: var(--ks-s-3);
+	font: var(--ks-t-body);
+	border: 1px solid var(--ks-border-control);
+	border-radius: var(--ks-r-control);
+	box-shadow: none;
+}
+
+:is(.stocker-app, .stocker-setup-app)
+	:is(input:not([type="checkbox"], [type="radio"], [type="file"]), select, textarea):not([class*="components-"]):focus {
+	border-color: var(--ks-accent);
+	box-shadow: inset 0 0 0 1px var(--ks-accent);
+	outline: 2px solid transparent;
+}
+
+/* Invalid (design v2 §1.3): red border, and on focus a red inset ring instead of the accent one. Never an outer shadow. */
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(.is-invalid :is(input, select, textarea), :is(input, select, textarea)[aria-invalid="true"]):not([type="checkbox"], [type="radio"]) {
+	border-color: var(--ks-tone-error-mark);
+	box-shadow: none;
+}
+
+:is(.stocker-app, .stocker-product-panel, .stocker-setup-app, body.stocker-admin, .ks-create-modal, .ks-adjust-overlay, .ks-copy-overlay, .ks-apply-overlay)
+	:is(.is-invalid :is(input, select, textarea), :is(input, select, textarea)[aria-invalid="true"]):not([type="checkbox"], [type="radio"]):focus {
+	border-color: var(--ks-tone-error-mark);
+	box-shadow: inset 0 0 0 1px var(--ks-tone-error-mark);
+	outline: 2px solid transparent;
+}

@@ -1,0 +1,3 @@
+.ks-create { display: grid; gap: var(--ks-s-4); }
+.ks-create .ks-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-s-2); margin-block-start: var(--ks-s-2); }
+.ks-create .ks-field-error { color: var(--ks-tone-error-ink); font: var(--ks-t-meta); }

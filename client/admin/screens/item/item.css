@@ -1,0 +1,48 @@
+.ks-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: var(--ks-s-4) var(--ks-s-5); }
+.ks-form .is-wide { grid-column: 1 / -1; }
+/* Details card (design v2 §3.3): Name full width, then SKU | Unit and Low stock threshold | Status, Notes full width;
+   one column at 600px and below. Fields fill their cell instead of keeping the narrow ks-w-* widths. */
+.ks-form--details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ks-form--details .ks-w-s, .ks-form--details .ks-w-m, .ks-form--details .ks-w-l { max-width: none; }
+/* Text input with a unit suffix inside its border. */
+.ks-unit-input { display: flex; align-items: stretch; min-height: 40px; border: 1px solid var(--ks-border-control); border-radius: var(--ks-r-control); background: var(--ks-surface); box-sizing: border-box; }
+.ks-unit-input:focus-within { border-color: var(--ks-accent); box-shadow: 0 0 0 1px var(--ks-accent); }
+.stocker-app .ks-unit-input input.components-text-control__input { flex: 1 1 auto; min-width: 0; min-height: 38px; height: 38px; border: 0; box-shadow: none; background: transparent; text-align: end; }
+.ks-unit-input__suffix { display: flex; align-items: center; padding-inline: 0 var(--ks-s-3); color: var(--ks-text-muted); white-space: nowrap; }
+.ks-field--invalid .ks-unit-input { border-color: var(--ks-tone-error-mark); box-shadow: 0 0 0 1px var(--ks-tone-error-mark); }
+.ks-field--invalid .ks-unit-input input { box-shadow: none; }
+@media (max-width: 600px) { .ks-form--details { grid-template-columns: minmax(0, 1fr); } }
+.ks-w-s { max-width: 160px; }
+.ks-w-m { max-width: 320px; }
+.ks-w-l { max-width: 480px; }
+.ks-field--invalid input,
+.ks-field--invalid select,
+.ks-field--invalid textarea { border-color: var(--ks-tone-error-mark); box-shadow: 0 0 0 1px var(--ks-tone-error-mark); }
+.ks-field-error { margin: 0; display: flex; gap: 4px; align-items: flex-start; font: var(--ks-t-meta); color: var(--ks-tone-error-ink); }
+.ks-field-error svg { fill: currentcolor; flex: none; }
+.ks-new-item { max-width: 760px; }
+.ks-card-notice { margin: var(--ks-s-4); }
+
+/* Material detail (design v2 §3.3): 2/3 + 1/3; at 782px and below one column in the order Stock, Details, Used in,
+   History. */
+.ks-detail--material { grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr); gap: var(--ks-s-6); }
+.ks-stock-dl { row-gap: var(--ks-s-3); }
+.ks-stock-dl dt.is-strong, .ks-stock-dl dd.is-strong { font-size: 14px; }
+#ks-used-in { scroll-margin-top: 48px; }
+#ks-used-in:focus { outline: none; }
+@media (max-width: 782px) {
+	.ks-detail--material { display: flex; flex-direction: column; align-items: stretch; gap: var(--ks-s-6); }
+	.ks-detail--material .ks-card { width: 100%; box-sizing: border-box; }
+	.ks-detail--material .ks-detail__main,
+	.ks-detail--material .ks-detail__side { display: contents; }
+	.ks-detail--material .ks-detail__stock { order: 1; }
+	.ks-detail--material .ks-detail__details { order: 2; }
+	.ks-detail--material .ks-detail__usedin { order: 3; }
+	.ks-detail--material .ks-detail__side > .ks-card:not(.ks-detail__stock):not(.ks-detail__usedin) { order: 4; }
+	.ks-detail--material .ks-detail__history { order: 5; }
+}
+/* Sentence-case labels (design v2 §1.4, §1.11): no uppercase WP BaseControl labels in our forms and dialogs. */
+.stocker-app .ks-form .components-base-control__label,
+.stocker-app .ks-form label.components-input-control__label,
+.ks-adjust .components-base-control__label,
+.ks-adjust label.components-input-control__label.components-input-control__label { text-transform: none; font-size: 13px; line-height: 20px; font-weight: 600; }

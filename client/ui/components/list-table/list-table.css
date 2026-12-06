@@ -1,0 +1,617 @@
+/* List tables (design v2 §1.7): one look for `ListTable` (DataViews table layout) and `CardTable` (own <table>), the
+   WooCommerce `wp-list-table`. Full-page frame radius 0; a card table sits edge-to-edge in its card and takes the
+   card's corners. No zebra; rows split by a light divider. */
+
+.ks-lt {
+	min-width: 0;
+}
+.ks-lt--page .ks-list-body {
+	border: 1px solid var(--ks-border);
+	border-radius: 0;
+	background: var(--ks-surface);
+	overflow-x: auto;
+}
+.ks-lt--card {
+	overflow: hidden;
+	border-end-start-radius: inherit;
+	border-end-end-radius: inherit;
+}
+
+/* Shared cell metrics: header #fff 13px/600, cells 8px 10px, rows at least 44px. */
+.ks-lt__table,
+.ks-lt .dataviews-view-table {
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+	background: var(--ks-surface);
+}
+.ks-lt__table th,
+.ks-lt__table td,
+.stocker-app .ks-lt .dataviews-view-table th,
+.stocker-app .ks-lt .dataviews-view-table td {
+	padding: var(--ks-s-2) 10px;
+	height: 44px;
+	box-sizing: border-box;
+	vertical-align: middle;
+	font-size: 13px;
+	line-height: 1.5;
+	border: 0;
+	border-block-start: 1px solid var(--ks-divider);
+	background: transparent;
+}
+.ks-lt__table thead th,
+.stocker-app .ks-lt .dataviews-view-table thead th {
+	font-weight: 600;
+	color: var(--ks-text);
+	text-align: start;
+	white-space: normal;
+	overflow-wrap: break-word;
+	border-block-start: 0;
+	border-block-end: 1px solid var(--ks-border);
+	background: var(--ks-surface);
+}
+.stocker-app .ks-lt .dataviews-view-table tbody tr:first-child td {
+	border-block-start: 0;
+}
+.ks-lt__table tbody tr:first-child td {
+	border-block-start: 0;
+}
+.stocker-app .ks-lt .dataviews-view-table tr:hover,
+.stocker-app .ks-lt .dataviews-view-table tr.is-hovered {
+	background: transparent;
+}
+.ks-lt .dataviews-view-table .dataviews-view-table-header-button {
+	font-size: 13px;
+	font-weight: 600;
+	padding: 0;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+/* Cells do not wrap, except the primary column and headers (Russian copy). */
+.ks-lt--sized .dataviews-view-table__cell-content-wrapper {
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	min-width: 0;
+}
+.ks-lt--sized .dataviews-view-table__cell-content-wrapper.dataviews-title-field,
+.ks-lt--sized .dataviews-view-table__primary-column .dataviews-view-table__cell-content-wrapper {
+	white-space: normal;
+	overflow: visible;
+}
+/* Tables that declare their column sizes use `auto` layout with min/max per column (the fixed-percentage rules of
+   older screens stay for tables without declarations). */
+.ks-items-table:not(.ks-lt--sized) .dataviews-view-table {
+	table-layout: fixed;
+}
+.ks-lt--sized .dataviews-view-table {
+	table-layout: auto;
+}
+
+/* Numbers, money, quantities: right-aligned (header too), tabular. */
+.ks-lt .is-end,
+.ks-lt__table .is-end {
+	text-align: end;
+	font-variant-numeric: tabular-nums;
+}
+.ks-lt .dataviews-view-table td[style*="text-align: end"],
+.ks-lt .dataviews-view-table td .dataviews-view-table__cell-align-end {
+	font-variant-numeric: tabular-nums;
+}
+.ks-lt__time {
+	color: var(--ks-text-muted);
+	white-space: nowrap;
+}
+.ks-lt__time[tabindex] {
+	text-decoration: underline dotted;
+	text-underline-offset: 3px;
+	cursor: help;
+}
+
+/* Primary column: bold blue link; the expand toggle sits on its first line. */
+.stocker-app .ks-lt .ks-lt__primary-link {
+	font-weight: 600;
+	color: var(--ks-accent);
+	text-decoration: none;
+}
+.stocker-app .ks-lt .ks-lt__primary-link:hover {
+	color: var(--ks-accent-hover);
+	text-decoration: underline;
+}
+.ks-lt__primary-line {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: var(--ks-s-2);
+}
+.ks-lt__toggle {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	margin: -4px 0;
+	padding: 0;
+	border: 0;
+	border-radius: var(--ks-r-control);
+	background: none;
+	color: var(--ks-text-muted);
+	cursor: pointer;
+}
+.ks-lt__toggle::before {
+	content: "";
+	display: inline-block;
+	width: 6px;
+	height: 6px;
+	border-inline-end: 2px solid currentcolor;
+	border-block-end: 2px solid currentcolor;
+	transform: translateY(-2px) rotate(45deg);
+}
+.ks-lt__toggle[aria-expanded="true"]::before {
+	transform: translateY(1px) rotate(-135deg);
+}
+.ks-lt__toggle:hover {
+	color: var(--ks-accent);
+}
+.ks-lt__toggle:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px var(--ks-accent);
+}
+.ks-lt__details {
+	display: grid;
+	gap: 2px;
+	margin: var(--ks-s-1) 0 0;
+}
+.ks-lt__detail {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ks-s-1);
+}
+.ks-lt__detail dt {
+	color: var(--ks-text-muted);
+	font-size: 12px;
+}
+.ks-lt__detail dt::after {
+	content: ":";
+}
+.ks-lt__detail dd {
+	margin: 0;
+}
+.ks-lt__details-row td {
+	border-block-start: 0;
+	padding-block-start: 0;
+	height: auto;
+}
+
+/* Empty states live inside the frame. */
+.ks-lt__empty {
+	margin: 0;
+	padding: var(--ks-s-4) 10px;
+	color: var(--ks-text-muted);
+}
+.ks-lt__empty .components-button.is-link {
+	vertical-align: baseline;
+}
+.ks-lt .dataviews-no-results {
+	padding: 0;
+	text-align: start;
+}
+.ks-lt__empty-row td {
+	height: auto;
+}
+
+/* Skeleton rows: the final 44px height. */
+.ks-lt__skel {
+	display: block;
+	height: 12px;
+	max-width: 70%;
+	border-radius: var(--ks-r-control);
+	background: var(--ks-divider);
+}
+.ks-lt__row--skeleton td:first-child .ks-lt__skel {
+	max-width: 85%;
+}
+
+/* Card table: "View all ›" under the rows. */
+.ks-lt__more {
+	padding: var(--ks-s-2) 10px;
+	border-block-start: 1px solid var(--ks-divider);
+}
+
+/* Toolbar: 32px controls, 8px gap; the pager is WP_List_Table's. */
+.stocker-app .ks-lt .ks-tablenav {
+	gap: var(--ks-s-2);
+}
+.stocker-app .ks-lt .ks-tablenav :is(.ks-select, .ks-input) {
+	min-height: 32px;
+	height: 32px;
+	border-radius: var(--ks-r-control);
+}
+.stocker-app .ks-lt .ks-tablenav .components-button {
+	min-height: 32px;
+	height: 32px;
+}
+.ks-tablenav__field {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ks-s-2);
+	white-space: nowrap;
+}
+.ks-tablenav__field .ks-input--narrow {
+	width: 90px;
+}
+.stocker-app .ks-lt .ks-combo-filter {
+	width: 220px;
+}
+.stocker-app .ks-lt .ks-combo-filter .components-combobox-control__suggestions-container {
+	min-height: 32px;
+	border-radius: var(--ks-r-control);
+}
+.stocker-app .ks-lt .ks-combo-filter .components-combobox-control__suggestions-container > .components-flex {
+	min-height: 30px;
+	height: 30px;
+}
+.stocker-app .ks-lt .ks-combo-filter input.components-combobox-control__input,
+.stocker-app .ks-lt .ks-combo-filter input.components-combobox-control__input:focus {
+	border: 0;
+	box-shadow: none;
+	background: transparent;
+	min-height: 30px;
+	height: 30px;
+}
+.stocker-app .ks-lt .ks-tablenav .components-button.ks-tablenav__clear {
+	min-height: 0;
+	height: auto;
+	padding: 0;
+}
+.stocker-app .ks-lt .ks-tablenav--bottom {
+	margin: var(--ks-s-2) 0 0;
+	justify-content: flex-end;
+}
+.stocker-app .ks-pager {
+	float: none;
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: var(--ks-s-2);
+	margin: 0;
+	margin-inline-start: auto;
+	padding-block: var(--ks-s-2);
+	height: auto;
+}
+.stocker-app .ks-pager .displaying-num {
+	margin: 0;
+	color: var(--ks-text-muted);
+}
+.stocker-app .ks-pager .pagination-links {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ks-s-1);
+}
+.stocker-app .ks-pager .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 32px;
+	min-height: 32px;
+	height: 32px;
+	padding: 0 4px;
+	font-size: 16px;
+	line-height: 1;
+	border-radius: var(--ks-r-control);
+}
+.stocker-app .ks-pager .paging-input {
+	display: inline-flex;
+	align-items: center;
+	gap: var(--ks-s-1);
+	margin: 0 var(--ks-s-1);
+	color: var(--ks-text-muted);
+}
+/* The page field is a 32px toolbar control like the buttons beside it: core's text-input min-height, line-height
+   and vertical padding must not grow it. */
+.stocker-app .ks-pager .paging-input input.current-page {
+	box-sizing: border-box;
+	width: auto;
+	min-width: 3ch;
+	min-height: 32px;
+	max-height: 32px;
+	height: 32px;
+	padding: 0 6px;
+	line-height: 30px;
+	vertical-align: middle;
+	margin: 0;
+	text-align: center;
+	font-variant-numeric: tabular-nums;
+	border-radius: var(--ks-r-control);
+}
+
+/* Row actions: hover and focus-within on pointer devices, always on touch. */
+.ks-row-actions {
+	display: block;
+	margin-inline-start: auto;
+	font-size: 13px;
+	color: var(--ks-text-muted);
+	white-space: nowrap;
+}
+/* Name left, row actions on the same line at the right edge of the cell: they take no extra height, so a hidden
+   action set never leaves an empty line under the name (owner 2026-11-17). They wrap below only when the cell is
+   too narrow. */
+.ks-lt__name {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	column-gap: var(--ks-s-4);
+	width: 100%;
+	min-width: 0;
+}
+.ks-row-actions__item {
+	display: inline;
+}
+.ks-lt__name {
+	flex: 1 1 auto;
+}
+.stocker-app .ks-lt .ks-row-actions a,
+.stocker-app .ks-lt .ks-row-actions .components-button.is-link {
+	display: inline;
+	width: auto;
+	color: var(--ks-accent);
+	font-weight: 400;
+	height: auto;
+	min-height: 0;
+	padding: 0;
+	vertical-align: baseline;
+}
+.stocker-app .ks-lt .ks-combo-filter .components-combobox-control__suggestions-container {
+	padding: 0;
+}
+.ks-row-actions__sep {
+	color: var(--ks-border);
+}
+.ks-row-actions .components-button.is-link,
+.ks-row-actions a {
+	font-size: 13px;
+	text-decoration: none;
+}
+.ks-row-actions .components-button.is-link:hover,
+.ks-row-actions a:hover {
+	text-decoration: underline;
+}
+@media (hover: hover) and (pointer: fine) {
+	.ks-lt tr:not(:hover):not(:focus-within) .ks-row-actions {
+		opacity: 0;
+	}
+
+	.ks-lt .dataviews-view-table__row:not(:hover):not(:focus-within) .dataviews-view-table__actions-column > * {
+		opacity: 0;
+	}
+}
+
+/* The actions column header is for screen readers only: never shown, also not while the header row is hovered. */
+.stocker-app .ks-lt .dataviews-view-table thead th.dataviews-view-table__actions-column > * {
+	clip-path: inset(50%);
+	opacity: 0;
+}
+
+@media (max-width: 782px) {
+	.stocker-app .ks-lt .ks-tablenav .actions,
+	.stocker-app .ks-pager {
+		width: 100%;
+		justify-content: flex-start;
+		margin-inline-start: 0;
+	}
+	.stocker-app .ks-pager .button {
+		min-width: 44px;
+		min-height: 44px;
+		height: 44px;
+	}
+	.stocker-app .ks-pager .paging-input input.current-page {
+		min-height: 44px;
+		max-height: 44px;
+		height: 44px;
+		line-height: 42px;
+	}
+}
+
+/* Design v2 polish (owner review 2026-10-17). */
+
+/* Relative times are not links: no dotted underline, the exact time stays in the tooltip. */
+.ks-lt__time[tabindex] {
+	text-decoration: none;
+}
+
+/* Every cell sits on the same vertical centre, including the primary link and two-line values. */
+.stocker-app .ks-lt .dataviews-view-table td > *,
+.ks-lt__table td > * {
+	vertical-align: middle;
+}
+.stocker-app .ks-lt .dataviews-view-table__cell-content-wrapper {
+	display: flex;
+	align-items: center;
+	min-height: 24px;
+}
+.stocker-app .ks-lt .dataviews-view-table td[style*="text-align: end"] .dataviews-view-table__cell-content-wrapper {
+	justify-content: flex-end;
+}
+
+/* Secondary links in cells (By, Order) use WooCommerce's plain link look. */
+.stocker-app .ks-lt td a:not(.ks-lt__primary-link):not(.components-button) {
+	text-decoration: none;
+}
+.stocker-app .ks-lt td a:not(.ks-lt__primary-link):not(.components-button):hover {
+	text-decoration: underline;
+}
+
+/* Woo list-table density: 40px rows. */
+.ks-lt__table th,
+.ks-lt__table td,
+.stocker-app .ks-lt .dataviews-view-table th,
+.stocker-app .ks-lt .dataviews-view-table td {
+	height: 40px;
+}
+
+/* Toolbar controls: one 32px height and one white field look; focus rings never get clipped by a neighbour. */
+.stocker-app .ks-lt .ks-tablenav {
+	align-items: center;
+	padding-block: var(--ks-s-2);
+}
+.stocker-app .ks-lt .ks-tablenav :is(.ks-select, .ks-input, .components-combobox-control__suggestions-container) {
+	background: var(--ks-surface);
+	box-sizing: border-box;
+}
+.stocker-app .ks-lt .ks-tablenav :is(.ks-select, .ks-input, .ks-combo-filter, .components-button):focus-within,
+.stocker-app .ks-lt .ks-tablenav :is(.ks-select, .ks-input, .components-button):focus {
+	position: relative;
+	z-index: 1;
+}
+.stocker-app .ks-lt .ks-combo-filter .components-combobox-control__suggestions-container:focus-within {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+}
+
+/* Pager: WP secondary buttons in every state, inside the tablenav padding. */
+.stocker-app .ks-pager .button,
+.stocker-app .ks-pager .button:not(:disabled) {
+	color: var(--ks-text);
+	border-color: var(--ks-border);
+	background: var(--ks-surface);
+}
+.stocker-app .ks-pager .button:disabled,
+.stocker-app .ks-pager .tablenav-pages-navspan {
+	color: var(--ks-text-muted);
+	border-color: var(--ks-divider);
+	background: var(--ks-surface);
+	opacity: 1;
+}
+.stocker-app .ks-lt .ks-tablenav--bottom {
+	padding-inline: 0;
+	padding-block: var(--ks-s-2);
+}
+
+/* Phones (<= 782px, the WP mobile pattern): the table keeps the primary column and one key value; every row reads as
+   a card (name and toggle on the first line, the key value at the end, the rest as `label: value` lines when open). */
+.stocker-app .ks-lt--narrow .ks-list-body {
+	overflow-x: visible;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table {
+	table-layout: fixed;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table :is(th, td) {
+	min-width: 0 !important;
+	max-width: none !important;
+	height: auto;
+	padding-block: var(--ks-s-3, 12px);
+	vertical-align: top;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table :is(th, td):not(.dataviews-view-table__primary-column) {
+	width: 30%;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table :is(th, td):is(.dataviews-view-table__checkbox-column, .dataviews-view-table__actions-column) {
+	width: 44px;
+	padding-inline: var(--ks-s-1);
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table thead th {
+	overflow-wrap: normal;
+	word-break: normal;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table__cell-content-wrapper {
+	align-items: flex-start;
+	white-space: normal;
+	overflow: visible;
+	overflow-wrap: anywhere;
+}
+.stocker-app .ks-lt--narrow .ks-lt__primary {
+	width: 100%;
+}
+.stocker-app .ks-lt--narrow .ks-lt__toggle {
+	width: 44px;
+	height: 44px;
+	margin: -12px 0;
+}
+.stocker-app .ks-lt--narrow .ks-lt__primary-line > :first-child,
+.stocker-app .ks-lt--narrow .ks-lt__primary-line .ks-inline-group,
+.stocker-app .ks-lt--narrow .ks-lt__primary-line .ks-inline-group > * {
+	max-width: 100%;
+	min-width: 0;
+	white-space: normal;
+	flex-wrap: wrap;
+	overflow-wrap: anywhere;
+}
+.stocker-app .ks-lt--narrow .ks-lt__details {
+	margin-block-start: var(--ks-s-2);
+}
+.stocker-app .ks-lt--narrow .ks-lt__detail dd {
+	overflow-wrap: anywhere;
+}
+
+/* Rows with row actions (WP_List_Table pattern): the actions keep their line under the name even while hidden, so
+   every cell starts on the name's line instead of centring against the taller primary cell. */
+.stocker-app .ks-lt .dataviews-view-table tr:has(.ks-row-actions) > td,
+.ks-lt__table tr:has(.ks-row-actions) > td {
+	vertical-align: top;
+}
+.stocker-app .ks-lt .dataviews-view-table tr:has(.ks-row-actions) .dataviews-view-table__cell-content-wrapper {
+	align-items: flex-start;
+}
+
+/* Short labels (a reason, a status) stay on one line. */
+.ks-lt__nowrap {
+	white-space: nowrap;
+}
+
+/* Owner fixes 2026-11-14. */
+
+/* Headers never wrap mid-label in any language: the table keeps every header on one line and scrolls inside its
+   frame (`.ks-list-body` overflow) when the columns do not fit. */
+.ks-lt__table thead th,
+.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th,
+.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th .dataviews-view-table-header-button,
+.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th .dataviews-view-table-header {
+	white-space: nowrap;
+	overflow-wrap: normal;
+	word-break: normal;
+}
+/* A column is never narrower than its header: the declared `maxWidth` caps the cells, not the label. */
+.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th {
+	max-width: none !important;
+}
+
+/* The selection column: the checkbox's focus ring is never clipped by the cell's ellipsis wrapper. */
+.stocker-app .ks-lt .dataviews-view-table :is(th, td).dataviews-view-table__checkbox-column,
+.stocker-app .ks-lt .dataviews-view-table :is(th, td).dataviews-view-table__checkbox-column .dataviews-view-table__cell-content-wrapper {
+	overflow: visible;
+	padding-inline-start: 12px;
+}
+
+/* Toolbars (every ListTable, core and add-ons): compact filter controls that fit one line at >= 1280px; long option
+   labels (Russian, Ukrainian) are cut with an ellipsis instead of widening the control. The count and pager take the
+   next line when they no longer fit beside the filters. */
+.stocker-app .ks-lt .ks-tablenav .ks-select {
+	width: auto;
+	max-width: 160px;
+	min-width: 0;
+	text-overflow: ellipsis;
+}
+.stocker-app .ks-lt .ks-tablenav .ks-combo-filter {
+	width: 180px;
+}
+.stocker-app .ks-lt .ks-tablenav .ks-tablenav__field .ks-input--narrow {
+	width: 72px;
+}
+.stocker-app .ks-lt .ks-tablenav .actions .components-button {
+	white-space: nowrap;
+}
+@media (min-width: 1280px) {
+	.stocker-app .ks-lt .ks-tablenav .actions:not(.bulkactions) {
+		flex-wrap: nowrap;
+	}
+}
+
+/* The primary cell stretches to the column width so `.ks-lt__name` can push its row actions to the right edge. */
+.stocker-app .ks-lt .dataviews-view-table__primary-column-content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.stocker-app .ks-lt .dataviews-view-table__primary-column-content > .dataviews-title-field {
+	width: 100%;
+}

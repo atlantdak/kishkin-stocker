@@ -1,0 +1,100 @@
+.ks-page-header { margin-block-end: var(--ks-s-4); }
+.ks-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ks-s-1); font: var(--ks-t-meta); color: var(--ks-text-muted); margin: 0; padding: 0; list-style: none; }
+.ks-crumbs li { display: inline-flex; align-items: center; gap: var(--ks-s-1); margin: 0; }
+.ks-crumbs a { color: var(--ks-text-muted); text-decoration: none; }
+.ks-crumbs a:hover { color: var(--ks-accent); text-decoration: underline; }
+.ks-crumbs svg { fill: currentcolor; }
+[dir="rtl"] .ks-flip { transform: scaleX(-1); }
+/* Header row (design v2 §1.6): title + pill left, actions right. The title wraps to two lines then ellipsis; the
+   action group never shrinks and wraps to its own row first. */
+.ks-page-header__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ks-s-2) var(--ks-s-4); margin-block-start: var(--ks-s-1); }
+.ks-page-header__title { display: flex; align-items: center; gap: var(--ks-s-2); flex: 1 1 320px; min-width: 0; }
+.ks-page-header__title .ks-pill { flex: none; }
+.ks-page-header__brand { flex: none; width: 40px; height: 40px; }
+.stocker-app .ks-page-header .wp-heading-inline { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; margin: 0; padding-block: 2px; min-width: 0; }
+.ks-page-header .wp-heading-inline:focus { outline: none; }
+.ks-page-header .wp-heading-inline:focus-visible { box-shadow: inset 0 0 0 2px var(--ks-accent); }
+.ks-page-header__actions { flex: none; margin-inline-start: auto; }
+.stocker-app .ks-page-header__actions .page-title-action { margin: 0; top: 0; }
+.ks-page-header .wp-header-end { margin: 0; }
+.ks-page-header > .ks-meta { margin-block-start: var(--ks-s-1); }
+@media (max-width: 782px) {
+	.ks-page-header__actions { flex: 1 1 100%; margin-inline-start: 0; }
+}
+/* The title action is a button on some screens; give it the link-button look of `a.page-title-action`. */
+.stocker-app button.page-title-action { font-family: inherit; line-height: normal; }
+.ks-header-actions { display: flex; flex-wrap: wrap; gap: var(--ks-s-2); align-items: center; vertical-align: middle; }
+.ks-meta { font: var(--ks-t-meta); color: var(--ks-text-muted); margin: 0; display: flex; flex-wrap: wrap; gap: 0 var(--ks-s-2); }
+.ks-meta > * + *::before { content: "·"; margin-inline-end: var(--ks-s-2); }
+.ks-header__actions { display: flex; flex-wrap: wrap; gap: var(--ks-s-2); align-items: center; }
+/* Sub-navigation uses WordPress' own tab markup (`nav-tab-wrapper`, `nav-tab`). */
+.ks-page-header .nav-tab-wrapper { margin-block-start: var(--ks-s-3); }
+.ks-card { background: var(--ks-surface); border: 1px solid var(--ks-border); border-radius: var(--ks-r-card); min-width: 0; }
+.ks-card__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ks-s-2) var(--ks-s-3); box-sizing: border-box; min-height: 48px; padding-block: var(--ks-s-2); padding-inline: var(--ks-s-4); border-block-end: 1px solid var(--ks-divider); }
+.stocker-app .ks-card__head .ks-h2 { font-size: 14px; }
+.ks-card__head-text { display: grid; gap: 2px; min-width: 0; }
+.stocker-app .ks-h2 { font: var(--ks-t-h2); margin: 0; }
+.ks-card__help { font: var(--ks-t-meta); color: var(--ks-text-muted); margin: 0; }
+.ks-card__body { padding: var(--ks-s-4); }
+.ks-card__body--form { padding: var(--ks-s-6); }
+.ks-card__body--flush { padding: 0; }
+.ks-card > table:last-child, .ks-card__body--flush > table:last-child { border-end-start-radius: var(--ks-r-card); border-end-end-radius: var(--ks-r-card); }
+.ks-card__foot { padding-block: var(--ks-s-3); padding-inline: var(--ks-s-4); border-block-start: 1px solid var(--ks-divider); display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--ks-s-2); align-items: center; font: var(--ks-t-meta); color: var(--ks-text-muted); }
+.ks-stack { display: grid; gap: var(--ks-s-6); align-content: start; min-width: 0; }
+/* Three spacing rhythms, one per level; use these rather than a new gap.
+   .ks-stack          24px — page level, between cards and sections
+   .ks-stack--form    16px — between controls inside a form card body (.ks-card__body--form)
+   .ks-stack--compact  8px — between a control and its own label, help text or sub-block */
+.ks-stack--form { gap: var(--ks-s-4); }
+.ks-stack--compact { gap: var(--ks-s-2); }
+.ks-empty { display: grid; justify-items: start; gap: var(--ks-s-2); padding-block: var(--ks-s-8); padding-inline: var(--ks-s-6); max-width: 560px; }
+.ks-empty--center { justify-items: center; text-align: center; margin-inline: auto; }
+/* Page-level empty state: a card of its own, wider than the inline form, with room for the first-run steps. */
+.ks-empty--card { max-width: none; padding-block: var(--ks-s-10); padding-inline: var(--ks-s-6); gap: var(--ks-s-3); }
+.ks-empty__icon { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--ks-accent-tint); color: var(--ks-accent); }
+.ks-empty__icon svg { fill: currentcolor; }
+.ks-empty--card p { max-width: 56ch; }
+.ks-empty--card .ks-header__actions { justify-content: center; margin-block-start: var(--ks-s-2); }
+.ks-empty__steps { list-style: none; margin: var(--ks-s-4) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ks-s-4); counter-reset: ks-step; width: 100%; max-width: 720px; text-align: start; }
+.ks-empty__steps li { counter-increment: ks-step; display: grid; gap: var(--ks-s-1); margin: 0; padding: var(--ks-s-4); background: var(--ks-surface-muted); border: 1px solid var(--ks-border); border-radius: var(--ks-r-card); }
+.ks-empty__steps li::before { content: counter(ks-step); display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ks-accent); color: #fff; font: var(--ks-t-label); }
+.ks-empty__steps span { color: var(--ks-text-muted); }
+@media (max-width: 782px) {
+	.ks-empty__steps { grid-template-columns: minmax(0, 1fr); }
+}
+.stocker-app .ks-empty h2, .stocker-app .ks-empty h3 { font: var(--ks-t-h2); margin: 0; }
+.ks-empty p { margin: 0; color: var(--ks-text-muted); max-width: 60ch; }
+.ks-empty .ks-header__actions { margin-block-start: var(--ks-s-2); }
+/* A modal's footer (UX §9 rule 5): a rule above, actions on the end, the secondary one first. */
+.ks-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-s-2); margin-block-start: var(--ks-s-4); padding-block-start: var(--ks-s-4); border-block-start: 1px solid var(--ks-border); }
+.ks-inline-notice { margin-block: 0 var(--ks-s-4); margin-inline: 0; }
+/* `@wordpress/components` notices read like WordPress admin notices: white, 1px border, a 4px status edge, no radius. */
+.stocker-app .components-notice { background: var(--ks-surface); border: 1px solid var(--ks-border); border-inline-start-width: 4px; border-radius: 0; color: var(--ks-text); }
+.stocker-app .components-notice.is-success { border-inline-start-color: var(--ks-tone-success-mark); }
+.stocker-app .components-notice.is-warning { border-inline-start-color: var(--ks-tone-warning-mark); }
+.stocker-app .components-notice.is-error { border-inline-start-color: var(--ks-tone-error-mark); }
+.stocker-app .components-notice.is-info { border-inline-start-color: var(--ks-tone-info-mark); }
+.ks-snackbars { position: fixed; z-index: 100000; inset-block-end: 24px; inset-inline-start: 184px; max-width: calc(100vw - 32px); }
+.folded .ks-snackbars { inset-inline-start: 60px; }
+.ks-reason { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--ks-tone-neutral-tint); color: var(--ks-tone-neutral-ink); flex: none; }
+.ks-reason svg { fill: currentcolor; }
+.ks-reason--sm { width: 24px; height: 24px; }
+.ks-reason--delivery { background: var(--ks-tone-success-tint); color: var(--ks-tone-success-ink); }
+.ks-reason--refund { background: var(--ks-tone-info-tint); color: var(--ks-tone-info-ink); }
+.ks-reason--loss { background: var(--ks-tone-error-tint); color: var(--ks-tone-error-ink); }
+.ks-reason--order { background: var(--ks-accent-tint); color: var(--ks-accent); }
+@media (max-width: 782px) {
+	.ks-snackbars { inset-inline: 16px; }
+}
+@media (max-width: 600px) {
+	.ks-header__actions { width: 100%; }
+}
+
+/* Design v2 polish: sub-navigation drawn as WooCommerce admin's underline tabs, not grey boxed nav-tabs. */
+.stocker-app .nav-tab-wrapper { display: flex; flex-wrap: wrap; gap: 0 var(--ks-s-4); margin-block-end: var(--ks-s-4); padding: 0; border-block-end: 1px solid var(--ks-border); }
+.stocker-app .nav-tab-wrapper .nav-tab { margin: 0 0 -1px; padding: var(--ks-s-2) 0; float: none; border: 0; border-block-end: 2px solid transparent; background: transparent; color: var(--ks-text-muted); font-size: 13px; font-weight: 500; line-height: 1.6; }
+.stocker-app .nav-tab-wrapper .nav-tab:hover { color: var(--ks-text); background: transparent; }
+.stocker-app .nav-tab-wrapper .nav-tab-active, .stocker-app .nav-tab-wrapper .nav-tab-active:hover, .stocker-app .nav-tab-wrapper .nav-tab-active:focus { color: var(--ks-text); border-block-end-color: var(--wp-admin-theme-color, #3858e9); background: transparent; }
+.stocker-app .nav-tab-wrapper .nav-tab:focus-visible { outline: 2px solid var(--wp-admin-theme-color, #3858e9); outline-offset: -2px; box-shadow: none; }
+/* Header actions never share a row with core admin notices. */
+.stocker-app .ks-page-header { clear: both; }

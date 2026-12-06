@@ -1,0 +1,27 @@
+/* Stock chart (design v2 §1.13). */
+.ks-chart { --ks-chart-in: #008a20; --ks-chart-out: #d63638; display: grid; gap: var(--ks-s-3); }
+.ks-chart__legend { display: flex; flex-wrap: wrap; gap: var(--ks-s-2); }
+.ks-chart__toggle { display: inline-flex; align-items: center; gap: var(--ks-s-2); min-height: 28px; padding-block: 0; padding-inline: var(--ks-s-2); border: 1px solid var(--ks-border); border-radius: var(--ks-r-pill); background: var(--ks-surface); color: var(--ks-text); font: var(--ks-t-meta); cursor: pointer; }
+.ks-chart__toggle:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ks-accent); }
+.ks-chart__toggle[aria-pressed="false"] { color: var(--ks-text-muted); }
+.ks-chart__toggle[aria-pressed="false"] .ks-chart__swatch { opacity: 0.3; }
+.ks-chart__swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--ks-chart-in); }
+.ks-chart__toggle--out .ks-chart__swatch { background: var(--ks-chart-out); }
+.ks-chart__toggle--level .ks-chart__swatch { height: 2px; background: var(--ks-accent); }
+.ks-chart__frame { position: relative; }
+.ks-chart__plot { display: block; width: 100%; height: auto; overflow: visible; }
+.ks-chart__plot:focus { outline: none; }
+.ks-chart__plot:focus-visible { box-shadow: 0 0 0 2px var(--ks-accent); border-radius: var(--ks-r-control); }
+.ks-chart__grid { stroke: var(--ks-divider); stroke-width: 1; shape-rendering: crispEdges; }
+.ks-chart__baseline--empty { stroke: var(--ks-border-strong); stroke-width: 1; stroke-dasharray: 4 4; }
+.ks-chart__axis { fill: var(--ks-text-muted); font-size: 11px; font-family: var(--ks-font); }
+.ks-chart__bar--in { fill: var(--ks-chart-in); }
+.ks-chart__bar--out { fill: var(--ks-chart-out); }
+.ks-chart__line { fill: none; stroke: var(--ks-accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.ks-chart__guide { stroke: var(--ks-border-strong); stroke-width: 1; }
+.ks-chart__empty { position: absolute; inset-inline: 0; inset-block-start: 40%; margin: 0; text-align: center; font: var(--ks-t-body); color: var(--ks-text-muted); }
+.ks-chart__tooltip { position: absolute; inset-block-start: 0; transform: translateX(-50%); display: grid; gap: var(--ks-s-1); min-width: 120px; padding: var(--ks-s-2) var(--ks-s-3); background: var(--ks-surface); border: 1px solid var(--ks-border); border-radius: var(--ks-r-control); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08); font: var(--ks-t-meta); color: var(--ks-text); pointer-events: none; white-space: nowrap; }
+.ks-chart__tooltip .is-in::before, .ks-chart__tooltip .is-out::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-inline-end: var(--ks-s-1); border-radius: 2px; background: var(--ks-chart-in); }
+.ks-chart__tooltip .is-out::before { background: var(--ks-chart-out); }
+.ks-chart__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--ks-s-2); }
+.ks-chart__summary { margin: 0; font: var(--ks-t-meta); color: var(--ks-text-muted); }

@@ -1,0 +1,17 @@
+/*
+ * Stocker Products list: the Apply recipe dialog. The dialog is portaled to the body, so it carries no scope class.
+ */
+.ks-apply .ks-apply__body { display: grid; gap: var(--ks-s-4); min-width: min(480px, 100%); }
+.ks-apply .ks-apply__body p { margin: 0; }
+.ks-apply .ks-apply__diff { display: grid; gap: var(--ks-s-2); }
+.ks-apply .ks-apply__diff ul { margin: 0; padding-inline-start: var(--ks-s-5); list-style: disc; }
+.ks-apply .ks-muted { color: #646970; }
+.ks-apply .ks-dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--ks-s-2); }
+.column-stocker_can_make { width: 140px; }
+.column-stocker_can_make .stocker-mark { margin-inline-end: 4px; vertical-align: -3px; color: var(--wp-admin-theme-color, #2271b1); }
+.column-stocker_can_make .stocker-can-make { font-variant-numeric: tabular-nums; }
+.column-stocker_can_make .stocker-can-make.is-ok { color: var(--wc-green, #007518); }
+.column-stocker_can_make .stocker-can-make.is-low { color: #996800; }
+.column-stocker_can_make .stocker-can-make.is-neutral { color: inherit; }
+.column-stocker_can_make .stocker-can-make.is-out { color: var(--wc-red, #a00); }
+.column-stocker_can_make .stocker-can-make__limit { display: block; color: #646970; font-size: 12px; line-height: 16px; }

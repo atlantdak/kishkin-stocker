@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react-jsx-runtime', 'stocker-ui', 'wp-a11y', 'wp-api-fetch', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-preferences', 'wp-url'), 'version' => '84f2061f1b0f79dc3ee6');
