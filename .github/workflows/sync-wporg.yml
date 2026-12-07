@@ -1,0 +1,94 @@
+# Mirror WordPress.org releases into this repository.
+#
+# Every hour (and on demand) it asks the WordPress.org API for the plugin's current version. If this repository has
+# no tag v<version> yet, it replaces the plugin files with exactly the WordPress.org SVN tag <version>, commits
+# "Release <version>", tags v<version> and creates a GitHub release with the WordPress.org zip attached and that
+# version's changelog as notes. README.md and .github/ belong to this repository and are kept.
+#
+# Only public WordPress.org content is ever copied here, and the job needs no secrets beyond GITHUB_TOKEN.
+name: Sync WordPress.org release
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to mirror (default: current WordPress.org version)'
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-wporg
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SLUG: kishkin-stocker
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Resolve version
+        id: v
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          version="${INPUT_VERSION:-}"
+          if [ -z "${version}" ]; then
+            version="$(curl -sf "https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=${SLUG}" | jq -r .version)"
+          fi
+          [[ "${version}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Bad version '${version}'"; exit 1; }
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          if git rev-parse -q --verify "refs/tags/v${version}" >/dev/null; then
+            echo "v${version} already mirrored."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          elif ! curl -sfI "https://downloads.wordpress.org/plugin/${SLUG}.${version}.zip" >/dev/null; then
+            echo "The ${version} zip is not on downloads.wordpress.org yet; next run will retry."
+            echo "skip=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "skip=false" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Mirror, tag and release
+        if: steps.v.outputs.skip == 'false'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          set -euo pipefail
+          sudo apt-get install -y -qq subversion >/dev/null
+          work="${RUNNER_TEMP}/w"
+          mkdir -p "${work}"
+          svn export -q "https://plugins.svn.wordpress.org/${SLUG}/tags/${VERSION}" "${work}/tag"
+          grep -q "^Stable tag: ${VERSION}\s*$" "${work}/tag/readme.txt" || { echo "tags/${VERSION} readme Stable tag mismatch"; exit 1; }
+          rev="$(svn info --show-item last-changed-revision "https://plugins.svn.wordpress.org/${SLUG}/tags/${VERSION}")"
+          curl -sfL -o "${work}/${SLUG}.${VERSION}.zip" "https://downloads.wordpress.org/plugin/${SLUG}.${VERSION}.zip"
+
+          find . -mindepth 1 -maxdepth 1 ! -name .git ! -name .github ! -name README.md -exec rm -rf {} +
+          cp -R "${work}/tag/." .
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Release ${VERSION}" -m "Exact contents of https://plugins.svn.wordpress.org/${SLUG}/tags/${VERSION} (SVN r${rev})."
+          git tag -a "v${VERSION}" -m "Kishkin Stocker ${VERSION}"
+          git push -q origin HEAD:main "v${VERSION}"
+
+          awk -v v="= ${VERSION} =" '
+            /== Changelog ==/ { c = 1; next }
+            c && /^== / { exit }
+            c && $0 == v { f = 1; next }
+            c && f && /^= / { exit }
+            f { print }
+          ' readme.txt > "${work}/notes.md"
+          printf '\nWebsite and guides: https://stocker.kishkin.dev/ · WordPress.org: https://wordpress.org/plugins/%s/\n' "${SLUG}" >> "${work}/notes.md"
+          gh release create "v${VERSION}" "${work}/${SLUG}.${VERSION}.zip" \
+            --title "Kishkin Stocker ${VERSION}" --notes-file "${work}/notes.md" --latest
