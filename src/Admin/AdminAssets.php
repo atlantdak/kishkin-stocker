@@ -88,6 +88,7 @@ final class AdminAssets implements Registrable {
 		$app = $this->build->asset( 'app' );
 		wp_enqueue_style( self::APP_HANDLE, $this->build->url( 'app.css' ), array( 'wp-components', self::UI_HANDLE ), $app['version'] );
 		wp_style_add_data( self::APP_HANDLE, 'rtl', 'replace' );
+		wp_add_inline_style( self::APP_HANDLE, self::font_faces( plugins_url( 'assets/fonts/', STOCKER_FILE ) ) );
 
 		$queued = wp_scripts()->queue;
 
@@ -122,5 +123,20 @@ final class AdminAssets implements Registrable {
 		wp_set_script_translations( self::UI_HANDLE, 'kishkin-stocker' );
 		wp_set_script_translations( self::API_HANDLE, 'kishkin-stocker' );
 		wp_set_script_translations( self::APP_HANDLE, 'kishkin-stocker' );
+	}
+
+	/**
+	 * The brand display face, shipped with the plugin (SIL Open Font License): Lilita One for Latin, Rubik ExtraBold
+	 * for Cyrillic, which Lilita One lacks. Browsers fetch a face only when a page uses it.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param string $base URL of `assets/fonts/` with a trailing slash.
+	 */
+	public static function font_faces( string $base ): string {
+		$base = esc_url_raw( $base );
+
+		return '@font-face{font-family:"Stocker Display";src:url("' . $base . 'lilita-one-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap;}'
+			. '@font-face{font-family:"Stocker Display";src:url("' . $base . 'rubik-cyrillic-800-normal.woff2") format("woff2");font-weight:400;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;}';
 	}
 }

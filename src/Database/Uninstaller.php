@@ -116,6 +116,16 @@ final class Uninstaller {
 	);
 
 	/**
+	 * User meta keys, deleted only when both gates are set; @see \Stocker\Admin\AddonHints::META. User meta lives in
+	 * the network-wide `usermeta` table, so on a network the first site whose gates are set removes it for all users.
+	 *
+	 * @var list<string>
+	 */
+	private const USER_META_KEYS = array(
+		'stocker_dismissed_addon_hints',
+	);
+
+	/**
 	 * Upper bound on how many network sites one run() call visits when it resolves the site list
 	 * itself (is_multisite() with no explicit $site_prefixes override). uninstall.php has no
 	 * progress UI and runs synchronously from the "delete plugin" wp-admin request, so an unbounded
@@ -277,6 +287,7 @@ final class Uninstaller {
 			$this->drop_tables();
 			$this->delete_options();
 			$this->delete_product_meta();
+			$this->delete_user_meta();
 		}
 	}
 
@@ -373,6 +384,34 @@ final class Uninstaller {
 
 		$this->delete_rows( 'postmeta', 'meta_key', self::PRODUCT_META_KEYS );
 		$this->forget_cached_post_meta( $post_ids );
+	}
+
+	/**
+	 * Deletes the plugin's own user meta, then forgets the affected users' meta in the object cache.
+	 */
+	private function delete_user_meta(): void {
+		$table        = $this->wpdb->usermeta;
+		$placeholders = implode( ', ', array_fill( 0, count( self::USER_META_KEYS ), '%s' ) );
+
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- $placeholders is one '%s' per key, filled by prepare() from the spread keys.
+		$select = $this->wpdb->prepare( "SELECT DISTINCT user_id FROM %i WHERE meta_key IN ({$placeholders})", $table, ...self::USER_META_KEYS );
+		// phpcs:ignore WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- As above.
+		$delete = $this->wpdb->prepare( "DELETE FROM %i WHERE meta_key IN ({$placeholders})", $table, ...self::USER_META_KEYS );
+
+		if ( null === $select || null === $delete ) {
+			return;
+		}
+
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared above; uninstall reads the table directly.
+		$user_ids = array_map( 'intval', (array) $this->wpdb->get_col( $select ) );
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared, WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Prepared above.
+		$this->wpdb->query( $delete );
+
+		if ( function_exists( 'wp_cache_delete' ) ) {
+			foreach ( $user_ids as $user_id ) {
+				wp_cache_delete( $user_id, 'user_meta' );
+			}
+		}
 	}
 
 	/**

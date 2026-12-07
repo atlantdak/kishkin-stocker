@@ -25,6 +25,7 @@ use Stocker\Admin\ProductListColumn;
 use Stocker\Admin\SetupPage;
 use Stocker\Admin\StockManagementNotice;
 use Stocker\Admin\UninstallGateNotice;
+use Stocker\Admin\AddonLicensePages;
 use Stocker\Cart\CartValidator;
 use Stocker\Checkout\HoldService;
 use Stocker\Cli\CliCommand;
@@ -437,6 +438,7 @@ final class ServiceProvider {
 				$c->get( MovementRepository::class )
 			)
 		);
+		$container->set( AddonLicensePages::class, static fn ( Container $c ): AddonLicensePages => new AddonLicensePages( $c->get( Addons::class ) ) );
 		$container->set( AddonsController::class, static fn ( Container $c ): AddonsController => new AddonsController( $c->get( Addons::class ) ) );
 		$container->set(
 			ToolsController::class,
@@ -558,6 +560,7 @@ final class ServiceProvider {
 			WooCommerceCompatibility::class,
 			StockManagementNotice::class,
 			UninstallGateNotice::class,
+			AddonLicensePages::class,
 			MaterializationService::class,
 			BackorderPolicy::class,
 			RequirementService::class,

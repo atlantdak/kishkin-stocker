@@ -24,6 +24,7 @@ import { __ } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
+import AddonHint from '../../components/addon-hint';
 import { useAdjustStock } from '../../components/adjust-stock/context';
 import { useCollection } from '../../data/hooks';
 import { historyFields } from './history-fields';
@@ -54,7 +55,10 @@ export default function HistoryScreen() {
 	};
 
 	const header = (
-		<PageHeader title={ __( 'Stock history', 'kishkin-stocker' ) } />
+		<>
+			<PageHeader title={ __( 'Stock history', 'kishkin-stocker' ) } />
+			<AddonHint />
+		</>
 	);
 
 	return (

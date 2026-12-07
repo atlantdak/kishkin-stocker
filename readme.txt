@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 11.0
 WC tested up to: 11.3
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -68,6 +68,12 @@ guesswork.
 
 Step-by-step videos for every feature (materials, recipes, orders, history, overview, CSV import, settings):
 [Kishkin Stocker video tutorials](https://www.youtube.com/playlist?list=PLHNgBOYhv7Ng) on YouTube.
+
+= Credits =
+
+The Add-ons screen uses two fonts shipped inside the plugin, both under the SIL Open Font License 1.1 (see
+`assets/fonts/OFL.txt`): Lilita One by Juan Montoreano, and the Cyrillic ExtraBold subset of Rubik by The Rubik
+Project Authors. No font is loaded from a remote server.
 
 = Requirements =
 
@@ -179,6 +185,16 @@ Yes. Kishkin Stocker is complete on its own; optional add-ons are separate plugi
 
 == Changelog ==
 
+= 1.0.2 =
+* New: the Add-ons screen is redesigned as part of Stocker: add-on cards with what each one adds, a bundle offer, details panels, and links to docs, support and the refund policy.
+* New: licence status in the Add-ons header. Installed add-ons report their own licence ("Enter license key", "My account", "Bundle license"); Stocker itself never contacts a sales platform.
+* New: add-on licence screens open inside the Stocker menu, with a way back to Stocker › Add-ons.
+* New: one dismissible hint per add-on, only on the matching Stocker screen and only while that add-on is not installed. Dismissed hints stay hidden for that user.
+* New: the brand display font (Lilita One, Rubik for Cyrillic) is bundled under the SIL Open Font License. No fonts load from external servers.
+* Tweak: brand-style buttons on Stocker screens instead of the default WordPress blue.
+* Tweak: "Delete all data" on uninstall also removes the dismissed-hint setting stored for each user.
+* Dev: new `stocker_addon_license` filter, which add-ons use to report their licence state, and `stocker_addons_links` filter for site link paths.
+
 = 1.0.1 =
 * Fix: the Overview movement chart failed on SQLite databases (WordPress Playground and the Live Preview).
 
@@ -206,6 +222,9 @@ Yes. Kishkin Stocker is complete on its own; optional add-ons are separate plugi
 * For developers: a versioned PHP API (`Stocker\Api`), a shared admin UI kit, and extension points for table columns, Overview cards, Settings tabs, material form fields, product edit panel sections and REST additional fields.
 
 == Upgrade Notice ==
+
+= 1.0.2 =
+New Add-ons screen and licence status for Stocker add-ons. No data changes.
 
 = 1.0.0 =
 Initial release.

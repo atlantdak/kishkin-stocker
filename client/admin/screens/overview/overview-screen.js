@@ -41,6 +41,7 @@ import { addQueryArgs } from '@wordpress/url';
 /**
  * Internal dependencies
  */
+import AddonHint from '../../components/addon-hint';
 import {
 	exampleErrorText,
 	LoadExampleDialog,
@@ -1001,27 +1002,32 @@ export default function OverviewScreen() {
 	};
 
 	const header = (
-		<PageHeader
-			title={ __( 'Overview', 'kishkin-stocker' ) }
-			actions={
-				ready ? (
-					<>
-						<OverviewFilters
-							filters={ filters }
-							materials={ materials }
-							onChange={ ( next ) =>
-								setQuery( queryFromFilters( next ) )
-							}
-						/>
-						<TitleAction
-							onClick={ () => adjust.open( { picker: true } ) }
-						>
-							{ __( 'Receive stock', 'kishkin-stocker' ) }
-						</TitleAction>
-					</>
-				) : null
-			}
-		/>
+		<>
+			<PageHeader
+				title={ __( 'Overview', 'kishkin-stocker' ) }
+				actions={
+					ready ? (
+						<>
+							<OverviewFilters
+								filters={ filters }
+								materials={ materials }
+								onChange={ ( next ) =>
+									setQuery( queryFromFilters( next ) )
+								}
+							/>
+							<TitleAction
+								onClick={ () =>
+									adjust.open( { picker: true } )
+								}
+							>
+								{ __( 'Receive stock', 'kishkin-stocker' ) }
+							</TitleAction>
+						</>
+					) : null
+				}
+			/>
+			<AddonHint />
+		</>
 	);
 
 	if ( ! stats && isLoading ) {

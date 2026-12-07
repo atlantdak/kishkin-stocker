@@ -62,6 +62,18 @@ final class AddonsController extends RestController {
 			)
 		);
 
+		register_rest_route(
+			self::NAMESPACE,
+			'/' . $this->rest_base . '/hints/(?P<slug>[a-z0-9-]+)/dismiss',
+			array(
+				array(
+					'methods'             => WP_REST_Server::CREATABLE,
+					'callback'            => array( $this, 'dismiss_hint' ),
+					'permission_callback' => array( $this, 'get_items_permissions_check' ),
+				),
+			)
+		);
+
 		foreach ( array( 'activate', 'deactivate' ) as $action ) {
 			register_rest_route(
 				self::NAMESPACE,
@@ -93,6 +105,22 @@ final class AddonsController extends RestController {
 	 */
 	public function get_items( $request ) { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.Found -- Signature defined by WP_REST_Controller.
 		return new WP_REST_Response( $this->collection(), 200 );
+	}
+
+	/**
+	 * Hides an add-on hint for the current user for good.
+	 *
+	 * @since 1.0.0
+	 *
+	 * @param WP_REST_Request $request Request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function dismiss_hint( WP_REST_Request $request ): WP_REST_Response|WP_Error {
+		if ( ! AddonHints::dismiss( get_current_user_id(), (string) $request->get_param( 'slug' ) ) ) {
+			return new WP_Error( 'stocker_addon_unknown', __( 'Unknown add-on.', 'kishkin-stocker' ), array( 'status' => 404 ) );
+		}
+
+		return new WP_REST_Response( array( 'dismissed' => true ), 200 );
 	}
 
 	/**
@@ -157,6 +185,8 @@ final class AddonsController extends RestController {
 			}
 		}
 
+		self::toggled( $entry['slug'], true );
+
 		return new WP_REST_Response( $this->collection(), 200 );
 	}
 
@@ -187,19 +217,39 @@ final class AddonsController extends RestController {
 			deactivate_plugins( $entry['plugin'], false, false );
 		}
 
+		self::toggled( $entry['slug'], false );
+
 		return new WP_REST_Response( $this->collection(), 200 );
+	}
+
+	/**
+	 * Fires `stocker_addon_toggled` after a successful activate or deactivate request (also when the add-on already
+	 * was in that state), in every Add-ons screen mode.
+	 *
+	 * @param string $slug   Add-on slug, for example `stocker-costs`.
+	 * @param bool   $active True after activation, false after deactivation.
+	 */
+	private static function toggled( string $slug, bool $active ): void {
+		/**
+		 * Fires after the Add-ons screen activated or deactivated a catalogue add-on through REST.
+		 *
+		 * @since 1.0.0
+		 *
+		 * @param string $slug   Add-on slug, for example `stocker-costs`.
+		 * @param bool   $active True after activation, false after deactivation.
+		 */
+		do_action( 'stocker_addon_toggled', $slug, $active );
 	}
 
 	/**
 	 * Response body: the cards and the current user's permission.
 	 *
-	 * @return array{addons: list<array<string, mixed>>, can_activate: bool}
+	 * @return array<string, mixed>
 	 */
 	private function collection(): array {
 		return array(
-			'addons'       => $this->addons->states(),
 			'can_activate' => current_user_can( 'activate_plugins' ),
-		);
+		) + $this->addons->screen();
 	}
 
 	/**

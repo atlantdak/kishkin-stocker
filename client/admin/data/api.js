@@ -334,3 +334,13 @@ export function changeAddon( slug, action, nonce ) {
 		data: { nonce },
 	} );
 }
+
+/**
+ * Hides an add-on hint for the current user for good.
+ *
+ * @param {string} slug Add-on slug, for example `stocker-costs`.
+ * @return {Promise<{dismissed: boolean}>} The result.
+ */
+export function dismissAddonHint( slug ) {
+	return request( `/addons/hints/${ slug }/dismiss`, { method: 'POST' } );
+}

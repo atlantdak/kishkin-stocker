@@ -1,210 +1,1135 @@
-/* Stocker › Add-ons (design v2 §2.2): WPForms-style card grid. */
+/*
+ * Stocker › Add-ons and the add-on hints, in the brand style of the product site (approved prototype 2026-12-06),
+ * inside the Stocker shell: WordPress chrome and the Stocker page header stay, the content uses brand cards and
+ * brand buttons (rust primary with a pressed edge, ink ghost ring, light secondary ring), never WordPress blue.
+ * The details panel and the key dialog render in a portal outside `.stocker-app`, so tokens sit on each root.
+ */
 
-.stocker-app .ks-addons__bar {
+.ks-addons,
+.ks-ao-details,
+.ks-ao-modal,
+.ks-hint {
+	--ks-b-ink: #141b23;
+	--ks-b-fur: #c45a1c;
+	--ks-b-fur-d: #a84a12;
+	--ks-b-acc: #b85318;
+	--ks-b-green: #1e7a34;
+	--ks-b-red: #b32d2e;
+	--ks-b-bg-alt: #fbf6ee;
+	--ks-b-mut: #55606b;
+	--ks-b-line: #e6e0d6;
+	--ks-b-ok-bg: #e5f3e8;
+	--ks-b-low-bg: #fdefd6;
+	--ks-b-low: #8a5200;
+	--ks-b-bad-bg: #fbe9e9;
+	--ks-b-pays: #fdf1dd;
+	--ks-b-shot: #fcefdd;
+	--ks-b-glow: #ffd9a8;
+	--ks-b-glow2: #f9e3c7;
+	--ks-b-display: "Stocker Display", "Arial Rounded MT Bold", system-ui, sans-serif;
+	--ks-b-press: 0 3px 0 var(--ks-b-ink);
+	--ks-b-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.5L13 6.4' fill='none' stroke='%231E7A34' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- Buttons ---------- */
+
+.ks-kbtn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--ks-s-2);
+	box-sizing: border-box;
+	min-height: 44px;
+	padding: 0 20px;
+	border: 0;
+	border-radius: 12px;
+	font-family: inherit;
+	font-weight: 600;
+	font-size: 14.5px;
+	line-height: 1.2;
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color 0.15s, box-shadow 0.15s, color 0.15s, transform 0.08s;
+}
+
+.ks-kbtn:active:not(:disabled) {
+	transform: scale(0.97);
+}
+
+.ks-kbtn:focus-visible,
+.ks-ao-link:focus-visible,
+.ks-hint__later:focus-visible,
+.ks-hint__close:focus-visible {
+	outline: 2px solid var(--ks-b-ink);
+	outline-offset: 3px;
+	box-shadow: none;
+}
+
+.ks-kbtn:disabled {
+	cursor: progress;
+	opacity: 0.7;
+}
+
+.ks-kbtn--primary,
+.ks-kbtn--primary:visited {
+	background: var(--ks-b-acc);
+	color: #fff;
+	box-shadow: var(--ks-b-press);
+}
+
+.ks-kbtn--primary:hover,
+.ks-kbtn--primary:focus {
+	background: var(--ks-b-fur-d);
+	color: #fff;
+}
+
+.ks-kbtn--ghost,
+.ks-kbtn--ghost:visited {
+	background: transparent;
+	color: var(--ks-b-ink);
+	box-shadow: inset 0 0 0 2px var(--ks-b-ink), var(--ks-b-press);
+}
+
+.ks-kbtn--ghost:hover,
+.ks-kbtn--ghost:focus {
+	background: var(--ks-b-ink);
+	color: #fff;
+}
+
+.ks-kbtn--secondary,
+.ks-kbtn--secondary:visited {
+	background: #fff;
+	color: var(--ks-b-ink);
+	box-shadow: inset 0 0 0 1.5px var(--ks-b-line);
+}
+
+.ks-kbtn--secondary:hover,
+.ks-kbtn--secondary:focus {
+	color: var(--ks-b-ink);
+	box-shadow: inset 0 0 0 1.5px var(--ks-b-ink);
+}
+
+.ks-kbtn--sm {
+	min-height: 36px;
+	padding: 0 14px;
+	border-radius: 10px;
+	font-size: 13.5px;
+}
+
+.ks-kbtn--block {
+	width: 100%;
+}
+
+.ks-ao-link,
+.ks-ao-link:visited {
+	padding: 0;
+	border: 0;
+	background: none;
+	color: var(--ks-b-acc);
+	font: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.ks-ao-link:hover {
+	color: var(--ks-b-fur-d);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.ks-ao-link--muted,
+.ks-ao-link--muted:visited {
+	color: var(--ks-b-mut);
+	font-weight: 500;
+}
+
+.ks-ao-ext {
+	font-size: 0.85em;
+}
+
+/* ---------- Header licence controls ---------- */
+
+.ks-ao-license {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
+	gap: var(--ks-s-3);
+}
+
+.ks-ao-license__chip {
+	display: inline-flex;
+	align-items: center;
 	gap: var(--ks-s-2);
+	min-height: 36px;
+	padding: 0 var(--ks-s-3);
+	border-radius: 10px;
+	background: #fff;
+	box-shadow: inset 0 0 0 1px var(--ks-b-line);
+	font-size: 13px;
+	color: var(--ks-b-mut);
 }
 
-.stocker-app .ks-addons__bar .subsubsub {
-	float: none;
-	margin: 0;
+.ks-ao-license__dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--ks-b-green);
 }
 
-.stocker-app .ks-addons__bar .search-box {
-	float: none;
-	margin: 0;
+.ks-ao-license__dot.is-bad {
+	background: var(--ks-b-red);
 }
 
-.stocker-app .ks-addons__bar .search-box input {
-	width: 260px;
-	max-width: 100%;
-}
+/* ---------- Layout ---------- */
 
-.stocker-app .ks-addons__grid {
+.ks-ao {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-	gap: var(--ks-s-4);
+	gap: var(--ks-s-8);
+	max-width: 1160px;
+	margin-block-start: var(--ks-s-4);
+	color: var(--ks-b-ink);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.ks-ao-intro {
+	padding: 0;
+}
+
+.stocker-app .ks-ao-h1 {
+	margin: 0 0 var(--ks-s-2);
+	padding: 0;
+	font: 400 clamp(28px, 3vw, 38px)/1.1 var(--ks-b-display);
+	letter-spacing: 0.2px;
+	color: var(--ks-b-ink);
+}
+
+.ks-ao-lead {
+	max-width: 60ch;
+	margin: 0;
+	font-size: 16px;
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-kicker {
+	display: block;
+	margin: 0 0 var(--ks-s-1);
+	font-weight: 700;
+	font-size: 13.5px;
+	line-height: 1.3;
+	color: var(--ks-b-acc);
+}
+
+.ks-ao-version {
+	font-weight: 500;
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-checks {
+	display: grid;
+	gap: 6px;
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.stocker-app .ks-addon {
+.ks-ao-checks li {
+	position: relative;
+	margin: 0;
+	padding-inline-start: 30px;
+}
+
+.ks-ao-checks li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 2px;
+	top: 3px;
+	width: 18px;
+	height: 18px;
+	border-radius: 50%;
+	background: var(--ks-b-ok-bg) var(--ks-b-check) center / 18px no-repeat;
+}
+
+.ks-ao-checks.is-free li::before {
+	background: #f1eee9;
+}
+
+/* ---------- Bundle ---------- */
+
+.ks-ao-bundle {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+	margin-block-start: var(--ks-s-2);
+	background: #fff;
+	border: 2.5px solid var(--ks-b-fur);
+	border-radius: 20px;
+	box-shadow: 0 6px 0 var(--ks-b-fur);
+}
+
+.ks-ao-bundle.is-owned {
+	border: 1.5px solid var(--ks-b-line);
+	box-shadow: none;
+}
+
+.ks-ao-bundle__tag {
+	position: absolute;
+	top: -14px;
+	inset-inline-start: var(--ks-s-6);
+	padding: 6px 11px;
+	border-radius: 999px;
+	background: var(--ks-b-acc);
+	color: #fff;
+	font-weight: 700;
+	font-size: 12.5px;
+	line-height: 1;
+}
+
+.ks-ao-bundle.is-owned .ks-ao-bundle__tag {
+	background: var(--ks-b-green);
+}
+
+.ks-ao-bundle__main {
 	display: flex;
 	flex-direction: column;
+	gap: var(--ks-s-3);
+	padding: var(--ks-s-8) var(--ks-s-8) var(--ks-s-6);
+}
+
+.stocker-app .ks-ao-bundle__title {
 	margin: 0;
-	background: var(--ks-surface);
-	border: 1px solid var(--ks-border);
-	border-radius: var(--ks-r-card, 4px);
+	padding: 0;
+	font: 400 clamp(24px, 2.4vw, 30px)/1.1 var(--ks-b-display);
+	letter-spacing: 0.2px;
+	color: var(--ks-b-ink);
 }
 
-.stocker-app .ks-addon.is-busy .ks-addon__body {
-	opacity: 0.6;
-}
-
-.stocker-app .ks-addon__body {
+.ks-ao-bundle__buy {
 	display: flex;
-	flex: 1;
-	gap: var(--ks-s-4);
-	padding: var(--ks-s-5);
-}
-
-.stocker-app .ks-addon__icon {
-	display: inline-flex;
-	flex: none;
+	flex-wrap: wrap;
 	align-items: center;
-	justify-content: center;
-	width: 48px;
-	height: 48px;
-	border-radius: var(--ks-r-card, 4px);
-	background: var(--ks-accent-tint);
-	color: var(--ks-accent);
+	gap: var(--ks-s-5);
+	margin-block-start: var(--ks-s-1);
 }
 
-.stocker-app .ks-addon__icon--brand {
-	background: none;
+.ks-ao-bundle__price {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: var(--ks-s-2);
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-bundle__num {
+	font: 400 44px/1 var(--ks-b-display);
+	color: var(--ks-b-ink);
+}
+
+.stocker-app .ks-ao-bundle__price.is-demo {
+	margin: 0;
+	font: 400 28px/1.1 var(--ks-b-display);
+	color: var(--ks-b-ink);
+}
+
+.ks-ao-bundle__compare {
+	margin: 0;
+	font-size: 13px;
+	color: #4a545e;
+}
+
+.ks-ao-stage {
+	display: grid;
+	place-items: center;
+	margin: var(--ks-s-3);
+	padding: var(--ks-s-6);
+	border: 3px solid var(--ks-b-ink);
+	border-radius: 24px;
+	background:
+		radial-gradient(circle at 1px 1px, rgba(122, 74, 30, 0.16) 1px, transparent 1.4px) 0 0 / 18px 18px,
+		radial-gradient(60% 70% at 85% 20%, var(--ks-b-glow) 0, transparent 70%),
+		radial-gradient(60% 70% at 10% 95%, var(--ks-b-glow2) 0, transparent 70%),
+		var(--ks-b-shot);
+}
+
+.ks-ao-stage__tiles {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: var(--ks-s-3);
+	width: 100%;
+	max-width: 320px;
+}
+
+.ks-ao-stage__tile {
+	display: grid;
+	justify-items: center;
+	gap: var(--ks-s-2);
+	min-width: 0;
+	padding: var(--ks-s-3) var(--ks-s-2);
+	border-radius: 16px;
+	background: #fff;
+	box-shadow: 0 1px 2px rgba(20, 27, 35, 0.05), 0 18px 40px -18px rgba(90, 50, 10, 0.35);
+	font-weight: 600;
+	font-size: 13px;
+	line-height: 1.2;
+	text-align: center;
+	white-space: nowrap;
+}
+
+.ks-ao-stage__tile img,
+.ks-ao-stage__plus {
+	display: block;
+	width: 64px;
+	height: 64px;
 	object-fit: contain;
 }
 
-.stocker-app .ks-addons__empty .ks-brand-empty {
-	display: block;
-	margin-block-end: var(--ks-s-2);
+.ks-ao-stage__tile.is-future {
+	background: rgba(255, 255, 255, 0.55);
+	box-shadow: inset 0 0 0 1.5px rgba(122, 74, 30, 0.28);
+	color: var(--ks-b-mut);
+	font-weight: 500;
 }
 
-.stocker-app .ks-addon__icon svg {
-	fill: currentcolor;
+.ks-ao-stage__plus {
+	display: grid;
+	place-items: center;
+	font: 400 34px/1 var(--ks-b-display);
+	color: var(--ks-b-fur);
 }
 
-.stocker-app .ks-addon__icon--stocker-costs {
-	background: var(--ks-tone-success-tint);
-	color: var(--ks-tone-success-ink);
-}
+/* ---------- Cards ---------- */
 
-.stocker-app .ks-addon__icon--stocker-purchasing {
-	background: var(--ks-tone-info-tint);
-	color: var(--ks-tone-info-ink);
-}
-
-.stocker-app .ks-addon__icon--stocker-production {
-	background: var(--ks-tone-warning-tint);
-	color: var(--ks-tone-warning-ink);
-}
-
-.stocker-app .ks-addon__text {
-	min-width: 0;
-}
-
-.stocker-app .ks-addon__name {
+.ks-ao-cards {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+	gap: var(--ks-s-5);
 	margin: 0;
 	padding: 0;
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 20px;
-	color: var(--ks-text);
+	list-style: none;
 }
 
-.stocker-app .ks-addon__version {
+.ks-ao-card {
+	display: grid;
+	grid-row: span 4;
+	grid-template-rows: subgrid;
+	row-gap: var(--ks-s-4);
 	margin: 0;
-	font: var(--ks-t-meta);
-	color: var(--ks-text-muted);
+	padding: var(--ks-s-6);
+	background: #fff;
+	border: 1.5px solid var(--ks-b-line);
+	border-radius: 20px;
+	transition: border-color 0.15s;
 }
 
-.stocker-app .ks-addon__desc {
-	display: -webkit-box;
-	overflow: hidden;
-	margin: var(--ks-s-2) 0 0;
-	font: var(--ks-t-body);
-	color: var(--ks-text);
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
+.ks-ao-card:hover {
+	border-color: #d6cbb9;
 }
 
-.stocker-app .ks-addon__footer {
+.ks-ao-card.is-active {
+	border-color: rgba(30, 122, 52, 0.35);
+}
+
+.ks-ao-card.is-busy .ks-ao-card__head,
+.ks-ao-card.is-busy .ks-ao-bullets {
+	opacity: 0.6;
+}
+
+.ks-ao-card__head {
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr);
+	align-items: start;
+	column-gap: var(--ks-s-4);
+}
+
+.ks-ao-tile {
+	display: block;
+	box-sizing: border-box;
+	width: 72px;
+	height: 72px;
+	padding: 6px;
+	border-radius: 16px;
+	background: var(--ks-b-bg-alt);
+}
+
+.ks-ao-tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.ks-ao-tile--sm {
+	width: 56px;
+	height: 56px;
+	padding: 4px;
+	border-radius: 14px;
+}
+
+.stocker-app .ks-ao-card__title {
+	min-height: 2.2em;
+	margin: 0;
+	padding: 0;
+	font: 400 21px/1.1 var(--ks-b-display);
+	letter-spacing: 0.2px;
+	color: var(--ks-b-ink);
+	text-wrap: balance;
+}
+
+.ks-ao-bullets {
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-bullets li {
+	position: relative;
+	margin: 0;
+	padding-inline-start: 16px;
+	text-wrap: pretty;
+}
+
+.ks-ao-bullets li::before {
+	content: "";
+	position: absolute;
+	inset-inline-start: 3px;
+	top: 0.7em;
+	width: 5px;
+	height: 5px;
+	border-radius: 50%;
+	background: #b8ae9f;
+}
+
+.ks-ao-pays {
+	display: grid;
+	align-content: start;
+	gap: 6px;
+	padding: 14px var(--ks-s-4);
+	border-radius: 16px;
+	background: var(--ks-b-pays);
+}
+
+.ks-ao-pays__num {
+	font: 400 24px/1 var(--ks-b-display);
+	color: var(--ks-b-fur);
+	white-space: nowrap;
+}
+
+.ks-ao-pays__text {
+	font-size: 13px;
+	line-height: 1.45;
+	color: #4a545e;
+}
+
+.ks-ao-card__foot {
+	display: grid;
+	grid-template-rows: 26px 44px 20px;
+	align-self: end;
+	row-gap: 14px;
+	margin: 0 calc(-1 * var(--ks-s-6)) calc(-1 * var(--ks-s-6));
+	padding: var(--ks-s-4) var(--ks-s-6) var(--ks-s-5);
+	border-top: 1px solid var(--ks-b-line);
+}
+
+.ks-ao-card__foot:has(.ks-ao-error) {
+	grid-template-rows: 26px 44px 20px auto;
+}
+
+.ks-ao-state {
 	display: flex;
-	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: var(--ks-s-2);
-	min-height: 56px;
-	padding: var(--ks-s-3) var(--ks-s-5);
-	border-top: 1px solid var(--ks-border);
-	border-radius: 0 0 var(--ks-r-card, 4px) var(--ks-r-card, 4px);
-	background: var(--ks-surface-muted);
-	box-sizing: border-box;
+	min-width: 0;
 }
 
-.stocker-app .ks-addon__actions {
-	display: flex;
-	flex-wrap: wrap;
+.ks-ao-chip {
+	display: inline-flex;
 	align-items: center;
+	gap: 6px;
+	height: 26px;
+	padding: 0 10px;
+	border-radius: 999px;
+	font-weight: 600;
+	font-size: 12.5px;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.ks-ao-chip::before {
+	content: "";
+	width: 7px;
+	height: 7px;
+	border-radius: 50%;
+	background: currentcolor;
+}
+
+.ks-ao-chip--none {
+	background: #f1eee9;
+	color: #5d646c;
+}
+
+.ks-ao-chip--low {
+	background: var(--ks-b-low-bg);
+	color: var(--ks-b-low);
+}
+
+.ks-ao-chip--ok {
+	background: var(--ks-b-ok-bg);
+	color: var(--ks-b-green);
+}
+
+.ks-ao-chip--bad {
+	background: var(--ks-b-bad-bg);
+	color: var(--ks-b-red);
+}
+
+.ks-ao-price {
+	font-weight: 700;
+	font-size: 16px;
+	line-height: 1;
+	white-space: nowrap;
+	color: var(--ks-b-ink);
+}
+
+.ks-ao-price small {
+	font-weight: 500;
+	font-size: 13px;
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-price s {
+	margin-inline-start: 4px;
+	font-weight: 500;
+	color: var(--ks-b-mut);
+}
+
+.ks-ao-price.is-note {
+	overflow: hidden;
+	font-weight: 500;
+	font-size: 13px;
+	color: var(--ks-b-mut);
+	text-overflow: ellipsis;
+}
+
+/* Demo mode: chip, price, the Buy + Activate/Open pair, links. Same four rows on every card. */
+.ks-ao-card.is-demo .ks-ao-card__foot {
+	grid-template-rows: 26px 20px 44px 20px;
+}
+
+.ks-ao-card.is-demo .ks-ao-card__foot:has(.ks-ao-error) {
+	grid-template-rows: 26px 20px 44px 20px auto;
+}
+
+.ks-ao-card__price {
+	display: flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.ks-ao-card__actions {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--ks-s-2);
+}
+
+.ks-ao-card__actions.is-pair {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.ks-ao-card__actions .ks-kbtn {
+	min-width: 0;
+	white-space: nowrap;
+}
+
+.ks-ao-details__foot .ks-ao-card__actions {
+	flex: 1;
+	max-width: 320px;
 	margin-inline-start: auto;
 }
 
-.stocker-app .ks-addon__status {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--ks-s-2);
+.ks-ao-card__links {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--ks-s-3);
+	font-size: 13.5px;
+	line-height: 20px;
 }
 
-.stocker-app .ks-addon__status-label {
-	font: var(--ks-t-meta);
-	color: var(--ks-text-muted);
+.ks-ao-card__links-end {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: var(--ks-s-3);
 }
 
-.stocker-app .ks-addon__actions .components-button.is-link {
-	text-decoration: none;
-}
-
-.stocker-app .ks-addon__toggle {
-	display: inline-flex;
-	align-items: center;
-	gap: var(--ks-s-2);
-	margin-inline-start: var(--ks-s-2);
-	font: var(--ks-t-meta);
-	color: var(--ks-text-muted);
-	cursor: pointer;
-}
-
-.stocker-app .ks-addon.is-busy .ks-addon__toggle {
-	cursor: progress;
-}
-
-.stocker-app .ks-addon__note,
-.stocker-app .ks-addon__error {
-	flex-basis: 100%;
-	margin: 0;
-	font: var(--ks-t-meta);
-	color: var(--ks-text-muted);
-}
-
-.stocker-app .ks-addon__error {
+.ks-ao-error {
 	display: flex;
 	align-items: flex-start;
 	gap: 4px;
-	color: var(--ks-tone-error-ink);
-}
-
-.stocker-app .ks-addon__error svg {
-	flex: none;
-	fill: var(--ks-tone-error-mark);
-}
-
-.stocker-app .ks-addons__empty {
 	margin: 0;
-	color: var(--ks-text-muted);
+	font-size: 13px;
+	color: var(--ks-tone-error-ink, var(--ks-b-red));
+}
+
+.ks-ao-error svg {
+	flex: none;
+	fill: currentcolor;
+}
+
+/* ---------- Trust and help ---------- */
+
+.ks-ao-trust {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: var(--ks-s-5);
+	padding: var(--ks-s-5) var(--ks-s-6);
+	background: #fff;
+	border: 1.5px solid var(--ks-b-line);
+	border-radius: 20px;
+}
+
+.ks-ao-trust__item {
+	display: grid;
+	grid-template-columns: 28px minmax(0, 1fr);
+	align-items: start;
+	gap: var(--ks-s-3);
+}
+
+.ks-ao-trust__item b {
+	display: block;
+	font-weight: 600;
+}
+
+.ks-ao-trust__item span {
+	color: var(--ks-b-mut);
+	font-size: 13.5px;
+}
+
+.ks-ao-tick {
+	width: 28px;
+	height: 28px;
+	border-radius: 50%;
+	background: var(--ks-b-ok-bg) var(--ks-b-check) center / 20px no-repeat;
+}
+
+.ks-ao-help {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--ks-s-2) var(--ks-s-5);
+	margin-block-start: calc(-1 * var(--ks-s-3));
+	color: var(--ks-b-mut);
+	font-size: 13.5px;
+}
+
+/* ---------- Details panel (Modal as a side sheet) and key dialog ---------- */
+
+.ks-ao-details-overlay {
+	background: rgba(20, 27, 35, 0.5);
+}
+
+.components-modal__frame.ks-ao-details {
+	position: fixed;
+	top: 0;
+	inset-inline-end: 0;
+	bottom: 0;
+	width: min(640px, 100%);
+	max-width: 100%;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	border-radius: 0;
+	transform: none;
+	color: var(--ks-b-ink);
+}
+
+.ks-ao-details .components-modal__header {
+	flex-direction: row-reverse;
+	justify-content: flex-end;
+	gap: var(--ks-s-3);
+	height: auto;
+	min-height: 88px;
+	/* Core positions the header absolutely over the content; in the side sheet it takes its own row instead. */
+	position: sticky;
+	flex-shrink: 0;
+	background: #fff;
+	border-bottom: 1px solid var(--ks-b-line);
+}
+
+.ks-ao-details .components-modal__header-heading {
+	font: 400 22px/1.15 var(--ks-b-display);
+	letter-spacing: 0.2px;
+}
+
+.ks-ao-details .components-modal__header > :last-child {
+	margin-inline-start: auto;
+}
+
+.components-modal__frame.ks-ao-details {
+	display: flex;
+	flex-direction: column;
+}
+
+.ks-ao-details .components-modal__content {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	min-height: 0;
+	/* Core reserves room for its absolute header; the side sheet's header is in the flow. */
+	margin-top: 0;
+	padding: 0;
+}
+
+.ks-ao-details__body {
+	display: grid;
+	flex: 1;
+	align-content: start;
+	gap: var(--ks-s-5);
+	padding: var(--ks-s-5) var(--ks-s-6) var(--ks-s-6);
+	font-size: 14px;
+	line-height: 1.55;
+}
+
+.ks-ao-details__cols {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: var(--ks-s-5);
+}
+
+.ks-ao-details h3 {
+	margin: 0 0 10px;
+	font-weight: 700;
+	font-size: 14.5px;
+}
+
+.ks-ao-details .ks-ao-pays {
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 14px;
+}
+
+.ks-ao-details__media {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px var(--ks-s-5);
+	margin: 0;
+}
+
+.ks-ao-details__foot {
+	position: sticky;
+	bottom: 0;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--ks-s-4);
+	padding: var(--ks-s-4) var(--ks-s-6);
+	border-top: 1px solid var(--ks-b-line);
+	background: #fff;
+}
+
+.ks-ao-details__foot .ks-ao-state {
+	gap: var(--ks-s-3);
+	justify-content: flex-start;
+}
+
+.ks-ao-details__foot .ks-kbtn {
+	min-width: 200px;
+}
+
+.ks-ao-steps {
+	display: grid;
+	gap: var(--ks-s-2);
+	margin: 0 0 var(--ks-s-5);
+	padding-inline-start: var(--ks-s-5);
+}
+
+.ks-ao-modal__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--ks-s-3);
+}
+
+/* ---------- Add-on hint on Stocker screens ---------- */
+
+.ks-hint {
+	position: relative;
+	display: grid;
+	grid-template-columns: 72px minmax(0, 1fr) auto;
+	align-items: center;
+	gap: var(--ks-s-4);
+	margin: var(--ks-s-4) 0;
+	padding: var(--ks-s-4) 52px var(--ks-s-4) var(--ks-s-4);
+	background: #fff;
+	border: 1.5px solid var(--ks-b-line);
+	border-inline-start: 5px solid var(--ks-b-fur);
+	border-radius: 16px;
+	color: var(--ks-b-ink);
+}
+
+.ks-hint__tile {
+	box-sizing: border-box;
+	width: 72px;
+	height: 72px;
+	padding: 10px;
+	border-radius: 14px;
+	background: var(--ks-b-bg-alt);
+}
+
+.ks-hint__tile img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.ks-hint__body {
+	display: grid;
+	gap: 2px;
+	min-width: 0;
+}
+
+.ks-hint__kicker {
+	font-weight: 700;
+	font-size: 12.5px;
+	color: var(--ks-b-acc);
+}
+
+.stocker-app .ks-hint__title {
+	margin: 0;
+	padding: 0;
+	font-weight: 600;
+	font-size: 15px;
+	line-height: 1.35;
+	color: var(--ks-b-ink);
+}
+
+.ks-hint__text {
+	margin: 0;
+	font-size: 13.5px;
+	line-height: 1.5;
+	color: var(--ks-b-mut);
+}
+
+.ks-hint__actions {
+	display: flex;
+	align-items: center;
+	gap: var(--ks-s-3);
+}
+
+.ks-hint__later {
+	padding: var(--ks-s-2) 4px;
+	border: 0;
+	background: none;
+	color: var(--ks-b-mut);
+	font: inherit;
+	font-weight: 500;
+	cursor: pointer;
+}
+
+.ks-hint__later:hover {
+	color: var(--ks-b-ink);
+}
+
+.ks-hint__close {
+	position: absolute;
+	top: 10px;
+	inset-inline-end: 10px;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 8px;
+	background: transparent;
+	color: var(--ks-b-mut);
+	font-size: 20px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.ks-hint__close:hover {
+	background: var(--ks-b-bg-alt);
+	color: var(--ks-b-ink);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1100px) {
+	.ks-ao-trust {
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--ks-s-4);
+	}
+}
+
+@media (max-width: 960px) {
+	.ks-ao-cards {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ks-ao-card {
+		grid-row: auto;
+		grid-template-rows: none;
+		grid-template-columns: minmax(0, 1fr) 240px;
+		column-gap: var(--ks-s-6);
+		row-gap: var(--ks-s-3);
+	}
+
+	.ks-ao-card__head,
+	.ks-ao-bullets,
+	.ks-ao-pays {
+		grid-column: 1;
+	}
+
+	.ks-ao-card .ks-ao-pays {
+		grid-template-columns: auto minmax(0, 1fr);
+		align-items: center;
+		gap: 14px;
+	}
+
+	.ks-ao-card__foot {
+		grid-column: 2;
+		grid-row: 1 / span 3;
+		grid-template-rows: 50px 44px auto;
+		align-self: stretch;
+		align-content: start;
+		margin: calc(-1 * var(--ks-s-6)) calc(-1 * var(--ks-s-6)) calc(-1 * var(--ks-s-6)) 0;
+		padding: var(--ks-s-6);
+		border-top: 0;
+		border-inline-start: 1px solid var(--ks-b-line);
+	}
+
+	.ks-ao-card .ks-ao-state {
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: center;
+		gap: 6px;
+	}
+
+	.ks-ao-card__links {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 4px;
+	}
+
+	/* The side column stacks every link as one list with the same gap, whatever the card's state. */
+	.ks-ao-card__links-end {
+		flex-direction: column;
+		align-items: flex-start;
+		justify-content: flex-start;
+		gap: 4px;
+	}
 }
 
 @media (max-width: 782px) {
-	.stocker-app .ks-addons__bar .search-box,
-	.stocker-app .ks-addons__bar .search-box input {
+	.ks-ao-bundle {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ks-ao-stage {
+		order: -1;
+		margin: var(--ks-s-3) var(--ks-s-3) 0;
+		padding: var(--ks-s-5) var(--ks-s-3);
+	}
+
+	.ks-ao-stage__tiles {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		max-width: none;
+	}
+
+	.ks-ao-stage__tile img,
+	.ks-ao-stage__plus {
+		width: 48px;
+		height: 48px;
+	}
+
+	.ks-ao-bundle__main {
+		padding: var(--ks-s-5);
+	}
+
+	.ks-ao-bundle__buy .ks-kbtn {
 		width: 100%;
 	}
 
-	.stocker-app .ks-addons__grid {
-		grid-template-columns: 1fr;
+	.ks-ao-card {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ks-ao-card__foot {
+		grid-column: 1;
+		grid-row: auto;
+		grid-template-rows: auto 44px auto;
+		margin: 0 calc(-1 * var(--ks-s-6)) calc(-1 * var(--ks-s-6));
+		padding: var(--ks-s-4) var(--ks-s-6) var(--ks-s-5);
+		border-inline-start: 0;
+		border-top: 1px solid var(--ks-b-line);
+	}
+
+	.ks-ao-card .ks-ao-state {
+		flex-direction: row;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.ks-ao-card__links {
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.ks-ao-card__links-end {
+		flex-direction: row;
+		gap: var(--ks-s-3);
+	}
+
+	.ks-ao-details__cols {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.ks-ao-details__foot .ks-kbtn {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.ks-hint {
+		grid-template-columns: 56px minmax(0, 1fr);
+		padding-inline-end: 44px;
+	}
+
+	.ks-hint__tile {
+		width: 56px;
+		height: 56px;
+		padding: 6px;
+	}
+
+	.ks-hint__actions {
+		grid-column: 2;
+	}
+}
+
+@media (max-width: 520px) {
+	.ks-ao-stage__tiles {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* The Stocker screen wrapper has no right gutter on narrow screens; keep the cards' right borders off the edge. */
+@media (max-width: 960px) {
+	.ks-addons {
+		padding-inline-end: var(--ks-s-3);
+	}
+}
+
+@media (max-width: 960px) {
+	.ks-ao-card.is-demo .ks-ao-card__foot,
+	.ks-ao-card.is-demo .ks-ao-card__foot:has(.ks-ao-error) {
+		grid-template-rows: 26px 20px 44px auto;
+	}
+
+	.ks-ao-card.is-demo .ks-ao-state {
+		flex-direction: row;
+		align-items: center;
 	}
 }

@@ -70,6 +70,8 @@ final class BootPayload {
 			'addons'        => $this->addons->payload( 'modules' ),
 			// Sent with Add-ons screen activate/deactivate requests (`AddonsController::NONCE`).
 			'addonsNonce'   => wp_create_nonce( AddonsController::NONCE ),
+			// One-per-screen add-on hints for add-ons that are not installed (`AddonHints`); dismissed per user.
+			'addonHints'    => AddonHints::for_current_user( $this->addons ),
 			'wc'            => array(
 				'holdStockMinutes'     => absint( get_option( 'woocommerce_hold_stock_minutes', 60 ) ),
 				'inventorySettingsUrl' => admin_url( 'admin.php?page=wc-settings&tab=products&section=inventory' ),

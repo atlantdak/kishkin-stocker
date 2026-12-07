@@ -21,3 +21,65 @@
 		opacity: 1;
 	}
 }
+
+/*
+ * Brand buttons on every Stocker screen (owner 2026-12-06: no WordPress blue). Core primary buttons take the rust
+ * press-button of the Add-ons screen, secondary buttons the ink ring; links and destructive buttons keep core styles.
+ */
+.stocker-app .components-button.is-primary:not(.is-destructive) {
+	background: #b85318;
+	color: #fff;
+	box-shadow: 0 2px 0 #141b23;
+}
+
+.stocker-app .components-button.is-primary:not(.is-destructive):hover:not(:disabled, [aria-disabled="true"]) {
+	background: #a84a12;
+	color: #fff;
+}
+
+.stocker-app .components-button.is-primary:not(.is-destructive):focus-visible {
+	box-shadow: 0 2px 0 #141b23, 0 0 0 2px #fff, 0 0 0 4px #141b23;
+	outline: none;
+}
+
+.stocker-app .components-button.is-primary:not(.is-destructive):is(:disabled, [aria-disabled="true"]) {
+	background: #e6e0d6;
+	color: #55606b;
+	box-shadow: none;
+}
+
+.stocker-app .components-button.is-secondary:not(.is-destructive) {
+	color: #141b23;
+	box-shadow: inset 0 0 0 1.5px #141b23;
+}
+
+.stocker-app .components-button.is-secondary:not(.is-destructive):hover:not(:disabled, [aria-disabled="true"]) {
+	background: #141b23;
+	color: #fff;
+}
+
+/* The WordPress accent (focus rings, toggles, checkboxes, links in components) follows the brand inside Stocker. */
+.stocker-app {
+	--wp-admin-theme-color: #b85318;
+	--wp-admin-theme-color--rgb: 184, 83, 24;
+	--wp-admin-theme-color-darker-10: #a84a12;
+	--wp-admin-theme-color-darker-10--rgb: 168, 74, 18;
+	--wp-admin-theme-color-darker-20: #8f3f10;
+	--wp-admin-theme-color-darker-20--rgb: 143, 63, 16;
+}
+
+/* The page header's action ("Add material") takes the ink ring of brand secondary buttons. */
+.stocker-app .page-title-action {
+	border: 0;
+	border-radius: 2px;
+	background: transparent;
+	color: #141b23;
+	box-shadow: inset 0 0 0 1.5px #141b23;
+}
+
+.stocker-app .page-title-action:hover,
+.stocker-app .page-title-action:focus {
+	border: 0;
+	background: #141b23;
+	color: #fff;
+}

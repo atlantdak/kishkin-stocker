@@ -1,6 +1,7 @@
 /**
- * Stocker › Add-ons (design v2 §2.2, WPForms model for statuses and actions only): a card grid of the Stocker add-ons
- * with status views, search, and Open / Settings and an on/off switch (WPForms model). Nothing is downloaded or installed here.
+ * Stocker › Add-ons: the brand catalogue inside the Stocker shell. The page header carries the licence controls
+ * (fed by the add-ons through the core's licence bridge), then the bundle, one card per add-on, the trust row and
+ * help links. Install state changes go through REST `/addons`; nothing is downloaded or installed here.
  */
 
 /**
@@ -18,37 +19,134 @@ import {
  */
 import { speak } from '@wordpress/a11y';
 import { Notice, Spinner } from '@wordpress/components';
-import { useCallback, useEffect, useMemo, useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 
 /**
  * Internal dependencies
  */
-import ViewLinks from '../../components/view-links';
 import { changeAddon, fetchAddons } from '../../data/api';
 import AddonCard from './addon-card';
+import AddonDetails from './addon-details';
+import BundleBlock from './bundle-block';
+import { KeyHelp, LicenseControls } from './license-controls';
+import { ExternalAnchor } from './parts';
 
-const VIEWS = [ 'all', 'active', 'inactive', 'not_installed' ];
+const WPORG_URL = 'https://wordpress.org/plugins/kishkin-stocker/';
 
-function viewLabel( key ) {
-	return {
-		all: __( 'All', 'kishkin-stocker' ),
-		active: __( 'Active', 'kishkin-stocker' ),
-		inactive: __( 'Inactive', 'kishkin-stocker' ),
-		not_installed: __( 'Not installed', 'kishkin-stocker' ),
-	}[ key ];
+function TrustRow( { links, demo } ) {
+	return (
+		<section
+			className="ks-ao-trust"
+			aria-label={ __( 'How buying works', 'kishkin-stocker' ) }
+		>
+			<div className="ks-ao-trust__item">
+				<span className="ks-ao-tick" aria-hidden="true" />
+				<div>
+					<b>{ __( '14-day refund', 'kishkin-stocker' ) }</b>
+					<span>
+						{ __(
+							'Not a fit? Write to us within 14 days and get your money back.',
+							'kishkin-stocker'
+						) }{ ' ' }
+						{ links.refund && (
+							<ExternalAnchor href={ links.refund }>
+								{ __( 'Refund policy', 'kishkin-stocker' ) }
+							</ExternalAnchor>
+						) }
+					</span>
+				</div>
+			</div>
+			<div className="ks-ao-trust__item">
+				<span className="ks-ao-tick" aria-hidden="true" />
+				<div>
+					<b>{ __( 'One site per license', 'kishkin-stocker' ) }</b>
+					<span>
+						{ __(
+							'Move it to another site any time from your account.',
+							'kishkin-stocker'
+						) }
+					</span>
+				</div>
+			</div>
+			{ demo ? (
+				<div className="ks-ao-trust__item">
+					<span className="ks-ao-tick" aria-hidden="true" />
+					<div>
+						<b>
+							{ __(
+								'Stocker itself is free',
+								'kishkin-stocker'
+							) }
+						</b>
+						<span>
+							<ExternalAnchor href={ WPORG_URL }>
+								{ __( 'Get Stocker free', 'kishkin-stocker' ) }
+							</ExternalAnchor>{ ' ' }
+							{ __(
+								'from WordPress.org, then add only what you need.',
+								'kishkin-stocker'
+							) }
+						</span>
+					</div>
+				</div>
+			) : (
+				<div className="ks-ao-trust__item">
+					<span className="ks-ao-tick" aria-hidden="true" />
+					<div>
+						<b>{ __( 'See it live first', 'kishkin-stocker' ) }</b>
+						<span>
+							{ links.request_demo && (
+								<ExternalAnchor href={ links.request_demo }>
+									{ __(
+										'Request a live demo',
+										'kishkin-stocker'
+									) }
+								</ExternalAnchor>
+							) }{ ' ' }
+							{ __(
+								'and we’ll send you a test shop.',
+								'kishkin-stocker'
+							) }
+						</span>
+					</div>
+				</div>
+			) }
+		</section>
+	);
+}
+
+function HelpLinks( { links } ) {
+	return (
+		<footer className="ks-ao-help">
+			<span>{ __( 'Questions?', 'kishkin-stocker' ) }</span>
+			{ links.docs && (
+				<ExternalAnchor href={ links.docs }>
+					{ __( 'Add-on docs', 'kishkin-stocker' ) }
+				</ExternalAnchor>
+			) }
+			{ links.license_help && (
+				<ExternalAnchor href={ links.license_help }>
+					{ __( 'Where is my license key?', 'kishkin-stocker' ) }
+				</ExternalAnchor>
+			) }
+			{ links.support && (
+				<ExternalAnchor href={ links.support }>
+					{ __( 'Contact us', 'kishkin-stocker' ) }
+				</ExternalAnchor>
+			) }
+		</footer>
+	);
 }
 
 export default function AddonsScreen() {
-	const { boot, query, setQuery, urlFor } = useRouter();
+	const { boot, query, setQuery } = useRouter();
 	const [ data, setData ] = useState( null );
 	const [ loadError, setLoadError ] = useState( '' );
 	const [ busy, setBusy ] = useState( null );
 	const [ errors, setErrors ] = useState( {} );
 	const [ confirming, setConfirming ] = useState( null );
-
-	const status = VIEWS.includes( query?.status ) ? query.status : 'all';
-	const search = 'string' === typeof query?.search ? query.search : '';
+	const [ keyHelp, setKeyHelp ] = useState( false );
 
 	useEffect( () => {
 		let live = true;
@@ -74,38 +172,8 @@ export default function AddonsScreen() {
 		};
 	}, [] );
 
-	const setListQuery = useCallback(
-		( next ) => {
-			const merged = { status, search, ...next };
-			const clean = {};
-
-			if ( 'all' !== merged.status ) {
-				clean.status = merged.status;
-			}
-			if ( '' !== merged.search ) {
-				clean.search = merged.search;
-			}
-			setQuery( clean );
-		},
-		[ status, search, setQuery ]
-	);
-
-	const addons = useMemo( () => data?.addons ?? [], [ data ] );
-
-	const shown = useMemo( () => {
-		const needle = search.trim().toLowerCase();
-
-		return addons.filter(
-			( addon ) =>
-				( 'all' === status || addon.status === status ) &&
-				( '' === needle ||
-					`${ addon.name } ${ addon.description }`
-						.toLowerCase()
-						.includes( needle ) )
-		);
-	}, [ addons, status, search ] );
-
 	const run = async ( addon, action ) => {
+		let done = false;
 		setBusy( { slug: addon.slug, action } );
 		setErrors( ( current ) => ( { ...current, [ addon.slug ]: '' } ) );
 
@@ -116,6 +184,7 @@ export default function AddonsScreen() {
 				boot.addonsNonce
 			);
 			setData( response );
+			done = true;
 			speak(
 				'activate' === action
 					? sprintf(
@@ -140,26 +209,45 @@ export default function AddonsScreen() {
 		} finally {
 			setBusy( null );
 		}
+
+		return done;
 	};
 
-	const views = VIEWS.map( ( key ) => ( {
-		key,
-		label: viewLabel( key ),
-		count:
-			'all' === key
-				? addons.length
-				: addons.filter( ( addon ) => addon.status === key ).length,
-		href: urlFor(
-			{ module: 'addons' },
-			'all' === key ? {} : { status: key }
-		),
-	} ) );
+	const addons = data?.addons ?? [];
+	const demo = 'demo' === data?.mode;
+	const context = {
+		demo,
+		bundleOwned: ! demo && !! data?.bundle?.owned,
+		canActivate: !! data?.can_activate,
+		portal: data?.license?.portal ?? '',
+		prices: data?.prices?.addon ?? { price: 29, founding: 19 },
+	};
+	const detailsSlug = 'string' === typeof query?.details ? query.details : '';
+	const found = addons.find(
+		( addon ) => addon.slug === detailsSlug && addon.tagline
+	);
+	// Opened from a contextual hint (`&from=hint`): its site links carry `utm_medium=hint`. Demo mode has no hints.
+	const details =
+		found && ! demo && 'hint' === query?.from && found.hint_links
+			? { ...found, links: { ...found.links, ...found.hint_links } }
+			: found;
+	const inactive = addons.filter(
+		( addon ) => 'inactive' === addon.status && addon.compatible
+	);
 
 	return (
-		<div className="ks-stack ks-addons">
+		<div className="ks-addons">
 			<PageHeader
 				title={ __( 'Add-ons', 'kishkin-stocker' ) }
-				ready={ !! data }
+				ready={ !! data || !! loadError }
+				actions={
+					data?.license && ! demo ? (
+						<LicenseControls
+							license={ data.license }
+							onKeyHelp={ () => setKeyHelp( true ) }
+						/>
+					) : null
+				}
 			/>
 			{ loadError && (
 				<Notice status="error" isDismissible={ false }>
@@ -168,86 +256,83 @@ export default function AddonsScreen() {
 			) }
 			{ ! data && ! loadError && <Spinner /> }
 			{ data && (
-				<>
-					<div className="ks-addons__bar">
-						<ViewLinks
-							label={ __(
-								'Filter add-ons by status',
+				<div className="ks-ao">
+					<section className="ks-ao-intro">
+						<h2 className="ks-ao-h1">
+							{ __(
+								'Add what your shop needs',
 								'kishkin-stocker'
 							) }
-							views={ views }
-							current={ status }
-							onSelect={ ( key ) =>
-								setListQuery( { status: key } )
-							}
-						/>
-						<p className="search-box">
-							<label
-								className="screen-reader-text"
-								htmlFor="ks-addons-search"
-							>
-								{ __( 'Search add-ons', 'kishkin-stocker' ) }
-							</label>
-							<input
-								type="search"
-								id="ks-addons-search"
-								className="ks-input"
-								placeholder={ __(
-									'Search add-ons',
-									'kishkin-stocker'
-								) }
-								value={ search }
-								onChange={ ( event ) =>
-									setListQuery( {
-										search: event.target.value,
-									} )
+						</h2>
+						<p className="ks-ao-lead">
+							{ __(
+								'Each add-on does one job. Stocker itself stays free and keeps working without them.',
+								'kishkin-stocker'
+							) }
+						</p>
+					</section>
+					<BundleBlock
+						bundle={ data.bundle }
+						prices={ data.prices }
+						license={ data.license }
+						addons={ addons }
+						demo={ demo }
+					/>
+					<ul className="ks-ao-cards">
+						{ addons.map( ( addon ) => (
+							<AddonCard
+								key={ addon.slug }
+								addon={ addon }
+								context={ context }
+								busy={
+									busy?.slug === addon.slug ? busy.action : ''
+								}
+								locked={ null !== busy }
+								error={ errors[ addon.slug ] ?? '' }
+								onActivate={ () => run( addon, 'activate' ) }
+								onDeactivate={ () => setConfirming( addon ) }
+								onDetails={ () =>
+									setQuery( { details: addon.slug } )
 								}
 							/>
-						</p>
-					</div>
-					{ shown.length > 0 ? (
-						<ul className="ks-addons__grid">
-							{ shown.map( ( addon ) => (
-								<AddonCard
-									key={ addon.slug }
-									addon={ addon }
-									iconUrl={
-										boot.brand?.addons?.[ addon.slug ] ?? ''
-									}
-									canActivate={ data.can_activate }
-									busy={
-										busy?.slug === addon.slug
-											? busy.action
-											: null
-									}
-									locked={ null !== busy }
-									error={ errors[ addon.slug ] ?? '' }
-									onActivate={ () =>
-										run( addon, 'activate' )
-									}
-									onDeactivate={ () =>
-										setConfirming( addon )
-									}
-								/>
-							) ) }
-						</ul>
-					) : (
-						<div className="ks-addons__empty">
-							{ boot.brand?.logo && (
-								<img
-									className="ks-brand-empty"
-									src={ boot.brand.logo }
-									alt=""
-									width="96"
-									height="96"
-								/>
-							) }
-							<p>
-								{ __( 'No add-ons match.', 'kishkin-stocker' ) }
-							</p>
-						</div>
-					) }
-				</>
+						) ) }
+					</ul>
+					<TrustRow links={ data.links ?? {} } demo={ demo } />
+					<HelpLinks links={ data.links ?? {} } />
+				</div>
+			) }
+			{ details && (
+				<AddonDetails
+					addon={ details }
+					context={ context }
+					busy={ busy?.slug === details.slug ? busy.action : '' }
+					locked={ null !== busy }
+					onActivate={ () => run( details, 'activate' ) }
+					onClose={ () => setQuery( {} ) }
+				/>
+			) }
+			{ keyHelp && data?.license && ! demo && (
+				<KeyHelp
+					license={ data.license }
+					links={ data.links ?? {} }
+					inactive={ inactive }
+					canActivate={ context.canActivate }
+					busy={ busy }
+					error={
+						busy
+							? ''
+							: inactive
+									.map( ( addon ) => errors[ addon.slug ] )
+									.filter( Boolean )
+									.join( ' ' )
+					}
+					onActivate={ async ( addon ) => {
+						if ( await run( addon, 'activate' ) ) {
+							setKeyHelp( false );
+						}
+					} }
+					onClose={ () => setKeyHelp( false ) }
+				/>
 			) }
 			{ confirming && (
 				<ConfirmDialog

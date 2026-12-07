@@ -29,6 +29,7 @@ import { __, sprintf } from '@wordpress/i18n';
 /**
  * Internal dependencies
  */
+import AddonHint from '../../components/addon-hint';
 import ViewLinks from '../../components/view-links';
 import {
 	useCollection,
@@ -185,18 +186,21 @@ export default function ItemsScreen() {
 	);
 
 	const header = (
-		<PageHeader
-			title={ __( 'Materials', 'kishkin-stocker' ) }
-			actions={
-				<>
-					<span ref={ setAnchor }>
-						<TitleAction onClick={ () => setCreating( true ) }>
-							{ __( 'Add material', 'kishkin-stocker' ) }
-						</TitleAction>
-					</span>
-				</>
-			}
-		/>
+		<>
+			<PageHeader
+				title={ __( 'Materials', 'kishkin-stocker' ) }
+				actions={
+					<>
+						<span ref={ setAnchor }>
+							<TitleAction onClick={ () => setCreating( true ) }>
+								{ __( 'Add material', 'kishkin-stocker' ) }
+							</TitleAction>
+						</span>
+					</>
+				}
+			/>
+			<AddonHint />
+		</>
 	);
 
 	if ( counts && 0 === counts.total ) {
