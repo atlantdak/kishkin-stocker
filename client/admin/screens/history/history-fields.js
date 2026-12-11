@@ -167,8 +167,8 @@ export function historyFields( batchId = '' ) {
 		},
 		{
 			id: 'created_at',
+			// No maxWidth: a status pill or a date is short but longer in other languages, and must not be cut.
 			minWidth: 130,
-			maxWidth: 160,
 			priority: 1,
 			type: 'datetime',
 			label: __( 'When', 'kishkin-stocker' ),

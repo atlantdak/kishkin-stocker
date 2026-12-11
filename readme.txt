@@ -6,7 +6,7 @@ Tested up to: 7.1
 Requires PHP: 8.1
 WC requires at least: 11.0
 WC tested up to: 11.3
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,11 @@ The files in `build/` are generated from the source in `client/`, which ships in
 
 == Changelog ==
 
+= 1.0.4 =
+* Fix: on the Overview, long translations no longer overlap: column headers, status labels and the "low at" line stay inside their column and the card.
+* Fix: in Materials, Stock history and a material's history, status labels and dates are no longer cut off in long languages.
+* Fix: on phones, the Materials list no longer overlaps: the checkbox stays clear of the name, row actions wrap inside the name cell, and long quantities take two lines.
+
 = 1.0.3 =
 * Tweak: Add-ons screen buttons keep their shape and pressed edge on hover, click and keyboard focus.
 * Tweak: the In and Out toggles on the Overview chart look like WordPress checkboxes.
@@ -138,6 +143,9 @@ The files in `build/` are generated from the source in `client/`, which ships in
 * Initial release: materials, recipes on products and variations, stock counted from materials, order deduction and restore, checkout holds and whole-cart validation, stock history, CSV import and export, low stock emails, REST API, WP-CLI repair tools, HPOS and block checkout support.
 
 == Upgrade Notice ==
+
+= 1.0.4 =
+Layout fixes for translated screens and phones. No data changes.
 
 = 1.0.3 =
 Small visual fixes on the Add-ons screen and the Overview chart. No data changes.

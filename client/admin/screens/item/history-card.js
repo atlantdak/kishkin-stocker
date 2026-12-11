@@ -37,8 +37,8 @@ export function historyColumns() {
 		{
 			id: 'created_at',
 			label: __( 'When', 'kishkin-stocker' ),
+			// No maxWidth: a status pill or a date is short but longer in other languages, and must not be cut.
 			minWidth: 120,
-			maxWidth: 160,
 			priority: 1,
 			render: ( row ) => <TableTime value={ row.created_at } />,
 		},

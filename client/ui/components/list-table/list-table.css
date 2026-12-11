@@ -493,8 +493,16 @@
 .stocker-app .ks-lt--narrow .ks-list-body {
 	overflow-x: visible;
 }
+/* Auto layout: in the fixed one Chrome ignored the column widths (the checkbox column shrank under its box, an empty
+   actions column took 80px) and long values ran over the next cell. */
 .stocker-app .ks-lt--narrow .dataviews-view-table {
-	table-layout: fixed;
+	table-layout: auto;
+}
+/* Row actions are always shown on touch screens; on a phone they wrap inside the name cell ("Оформить поступление"). */
+.stocker-app .ks-lt--narrow .ks-row-actions,
+.stocker-app .ks-lt--narrow .ks-row-actions a,
+.stocker-app .ks-lt--narrow .ks-row-actions .components-button.is-link {
+	white-space: normal;
 }
 .stocker-app .ks-lt--narrow .dataviews-view-table :is(th, td) {
 	min-width: 0 !important;
@@ -519,6 +527,17 @@
 	white-space: normal;
 	overflow: visible;
 	overflow-wrap: anywhere;
+}
+/* Phones: a long quantity ("7,010 ml (7.01 l)") takes two lines instead of running over the row toggle; numbers keep
+   more of their narrow column. */
+.stocker-app .ks-lt--narrow .dataviews-view-table td .ks-num {
+	white-space: normal;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table td .ks-num .ks-muted {
+	display: block;
+}
+.stocker-app .ks-lt--narrow .dataviews-view-table td:has(> .dataviews-view-table__cell-align-end) {
+	padding-inline: 6px;
 }
 .stocker-app .ks-lt--narrow .ks-lt__primary {
 	width: 100%;
@@ -571,9 +590,17 @@
 	overflow-wrap: normal;
 	word-break: normal;
 }
-/* A column is never narrower than its header: the declared `maxWidth` caps the cells, not the label. */
-.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th {
+/* A column is never narrower than its header: the declared `maxWidth` caps the cells, not the label. Card tables
+   (Overview) too: there a long translated header ("Можно изготовить") ran into the next column. */
+.stocker-app .ks-lt:not(.ks-lt--narrow) .dataviews-view-table thead th,
+.ks-lt__table thead th {
 	max-width: none !important;
+}
+/* Phones: a card table keeps the name and one value, and that value's header may take two lines (between words). */
+@media (max-width: 782px) {
+	.ks-lt__table thead th {
+		white-space: normal;
+	}
 }
 
 /* The selection column: the checkbox's focus ring is never clipped by the cell's ellipsis wrapper. */
@@ -581,6 +608,11 @@
 .stocker-app .ks-lt .dataviews-view-table :is(th, td).dataviews-view-table__checkbox-column .dataviews-view-table__cell-content-wrapper {
 	overflow: visible;
 	padding-inline-start: 12px;
+}
+/* Phones: the fixed table layout leaves the checkbox column about 26px wide, so 12px of padding pushed the checkbox
+   over the first letter of the name. */
+.stocker-app .ks-lt--narrow .dataviews-view-table :is(th, td).dataviews-view-table__checkbox-column {
+	padding-inline-start: var(--ks-s-1);
 }
 
 /* Toolbars (every ListTable, core and add-ons): compact filter controls that fit one line at >= 1280px; long option

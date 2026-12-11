@@ -578,8 +578,8 @@ function RestockCard( { stats } ) {
 		{
 			id: 'status',
 			label: __( 'Status', 'kishkin-stocker' ),
+			// No maxWidth: a status pill or a date is short but longer in other languages, and must not be cut.
 			minWidth: 110,
-			maxWidth: 130,
 			priority: 2,
 			render: ( item ) => <StockStatePill state={ item.stock_state } />,
 		},
@@ -587,7 +587,8 @@ function RestockCard( { stats } ) {
 			id: 'stock',
 			label: __( 'In stock', 'kishkin-stocker' ),
 			align: 'end',
-			minWidth: 100,
+			// Fixed width: the threshold line wraps in long languages, and at its narrowest it would take three lines.
+			minWidth: 140,
 			maxWidth: 140,
 			render: ( item ) => (
 				<span className="ks-overview__stock">
@@ -599,7 +600,11 @@ function RestockCard( { stats } ) {
 							{ sprintf(
 								/* translators: %s: low stock threshold with unit, e.g. "100 ml". */
 								__( 'low at %s', 'kishkin-stocker' ),
-								amount( item.low_stock, item.unit )
+								// The line may wrap (long translations); the amount and its unit stay together.
+								amount( item.low_stock, item.unit ).replace(
+									/ /g,
+									'\u00a0'
+								)
 							) }
 						</span>
 					) }
@@ -730,8 +735,8 @@ function RecentChangesCard( { recent, filters, filtered } ) {
 		{
 			id: 'created_at',
 			label: __( 'When', 'kishkin-stocker' ),
+			// No maxWidth: a status pill or a date is short but longer in other languages, and must not be cut.
 			minWidth: 110,
-			maxWidth: 150,
 			priority: 2,
 			render: ( item ) => (
 				<TableTime value={ item.created_at } relative />

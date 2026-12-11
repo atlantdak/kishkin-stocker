@@ -37,7 +37,11 @@ function StockCell( { item } ) {
 
 	return (
 		<span className="ks-num">
-			{ formatAmount( item.stock, item.unit, boot.locale, units ) }
+			{ /* The amount and its unit never split; on phones the hint takes its own line (list-table.css). */ }
+			{ formatAmount( item.stock, item.unit, boot.locale, units ).replace(
+				/ /g,
+				'\u00a0'
+			) }
 			{ hint && <span className="ks-muted">{ ` ${ hint }` }</span> }
 		</span>
 	);
@@ -159,8 +163,8 @@ export function itemFields() {
 		},
 		{
 			id: 'stock_state',
+			// No maxWidth: a status pill or a date is short but longer in other languages, and must not be cut.
 			minWidth: 110,
-			maxWidth: 140,
 			priority: 1,
 			type: 'text',
 			label: __( 'Status', 'kishkin-stocker' ),
