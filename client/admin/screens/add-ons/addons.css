@@ -42,7 +42,8 @@
 	min-height: 44px;
 	padding: 0 20px;
 	border: 0;
-	border-radius: 12px;
+	border-radius: var(--ks-kbtn-r, 12px);
+	box-shadow: var(--ks-kbtn-sh, none);
 	font-family: inherit;
 	font-weight: 600;
 	font-size: 14.5px;
@@ -57,7 +58,22 @@
 	transform: scale(0.97);
 }
 
-.ks-kbtn:focus-visible,
+/*
+ * WordPress admin styles `a:focus` with a 2px radius and a thin ring that replaces the pressed edge. Keep the button's
+ * own radius and edge in every state; keyboard focus shows as the outline below.
+ */
+.ks-kbtn:hover,
+.ks-kbtn:focus,
+.ks-kbtn:active {
+	border-radius: var(--ks-kbtn-r, 12px);
+	box-shadow: var(--ks-kbtn-sh, none);
+}
+
+.ks-kbtn:focus-visible {
+	outline: 2px solid var(--ks-b-ink);
+	outline-offset: 3px;
+}
+
 .ks-ao-link:focus-visible,
 .ks-hint__later:focus-visible,
 .ks-hint__close:focus-visible {
@@ -73,9 +89,9 @@
 
 .ks-kbtn--primary,
 .ks-kbtn--primary:visited {
+	--ks-kbtn-sh: var(--ks-b-press);
 	background: var(--ks-b-acc);
 	color: #fff;
-	box-shadow: var(--ks-b-press);
 }
 
 .ks-kbtn--primary:hover,
@@ -86,9 +102,9 @@
 
 .ks-kbtn--ghost,
 .ks-kbtn--ghost:visited {
+	--ks-kbtn-sh: inset 0 0 0 2px var(--ks-b-ink), var(--ks-b-press);
 	background: transparent;
 	color: var(--ks-b-ink);
-	box-shadow: inset 0 0 0 2px var(--ks-b-ink), var(--ks-b-press);
 }
 
 .ks-kbtn--ghost:hover,
@@ -99,21 +115,21 @@
 
 .ks-kbtn--secondary,
 .ks-kbtn--secondary:visited {
+	--ks-kbtn-sh: inset 0 0 0 1.5px var(--ks-b-line);
 	background: #fff;
 	color: var(--ks-b-ink);
-	box-shadow: inset 0 0 0 1.5px var(--ks-b-line);
 }
 
 .ks-kbtn--secondary:hover,
 .ks-kbtn--secondary:focus {
+	--ks-kbtn-sh: inset 0 0 0 1.5px var(--ks-b-ink);
 	color: var(--ks-b-ink);
-	box-shadow: inset 0 0 0 1.5px var(--ks-b-ink);
 }
 
 .ks-kbtn--sm {
 	min-height: 36px;
+	--ks-kbtn-r: 10px;
 	padding: 0 14px;
-	border-radius: 10px;
 	font-size: 13.5px;
 }
 

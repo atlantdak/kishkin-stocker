@@ -1,1 +1,1 @@
-<?php return array('dependencies' => array('react-jsx-runtime', 'stocker-ui', 'wp-a11y', 'wp-api-fetch', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-preferences', 'wp-url'), 'version' => 'c4223d7fa8b381988113');
+<?php return array('dependencies' => array('react-jsx-runtime', 'stocker-ui', 'wp-a11y', 'wp-api-fetch', 'wp-components', 'wp-core-data', 'wp-data', 'wp-element', 'wp-hooks', 'wp-i18n', 'wp-preferences', 'wp-url'), 'version' => '6ede1bafce4a0b500aac');

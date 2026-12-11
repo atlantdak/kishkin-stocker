@@ -83,12 +83,13 @@ body.stocker-admin,
 	outline: var(--wp-admin-border-width-focus, 2px) solid var(--ks-accent);
 }
 
-:is(.stocker-app, .stocker-product-panel) :is(a, .button):not(.components-button):focus-visible {
+/* Brand buttons (`.ks-kbtn`, Add-ons screen and hints) keep their own pressed edge and show focus as an outline. */
+:is(.stocker-app, .stocker-product-panel) :is(a, .button):not(.components-button, .ks-kbtn):focus-visible {
 	box-shadow: 0 0 0 var(--wp-admin-border-width-focus, 2px) var(--ks-accent);
 	outline: 2px solid transparent;
 }
 
-:is(.stocker-app, .stocker-product-panel) :is(a, .button):not(.components-button):focus:not(:focus-visible) {
+:is(.stocker-app, .stocker-product-panel) :is(a, .button):not(.components-button, .ks-kbtn):focus:not(:focus-visible) {
 	box-shadow: none;
 }
 

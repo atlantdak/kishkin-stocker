@@ -1,13 +1,17 @@
 /* Stock chart (design v2 §1.13). */
 .ks-chart { --ks-chart-in: #008a20; --ks-chart-out: #d63638; display: grid; gap: var(--ks-s-3); }
 .ks-chart__legend { display: flex; flex-wrap: wrap; gap: var(--ks-s-2); }
-.ks-chart__toggle { display: inline-flex; align-items: center; gap: var(--ks-s-2); min-height: 28px; padding-block: 0; padding-inline: var(--ks-s-2); border: 1px solid var(--ks-border); border-radius: var(--ks-r-pill); background: var(--ks-surface); color: var(--ks-text); font: var(--ks-t-meta); cursor: pointer; }
-.ks-chart__toggle:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ks-accent); }
+/* Series toggles read as WordPress checkboxes: a square in the series colour with a check when shown, an empty box when hidden. */
+.ks-chart__toggle { display: inline-flex; align-items: center; gap: var(--ks-s-2); min-height: 32px; padding-block: 0; padding-inline: var(--ks-s-1); border: 0; border-radius: var(--ks-r-control); background: none; color: var(--ks-text); font: var(--ks-t-body); cursor: pointer; }
+.ks-chart__toggle:focus { outline: none; box-shadow: none; }
+.ks-chart__toggle:focus-visible { box-shadow: 0 0 0 2px var(--ks-accent); }
 .ks-chart__toggle[aria-pressed="false"] { color: var(--ks-text-muted); }
-.ks-chart__toggle[aria-pressed="false"] .ks-chart__swatch { opacity: 0.3; }
-.ks-chart__swatch { width: 10px; height: 10px; border-radius: 2px; background: var(--ks-chart-in); }
-.ks-chart__toggle--out .ks-chart__swatch { background: var(--ks-chart-out); }
-.ks-chart__toggle--level .ks-chart__swatch { height: 2px; background: var(--ks-accent); }
+.ks-chart__swatch { --ks-swatch: var(--ks-chart-in); flex: none; box-sizing: border-box; width: 16px; height: 16px; border: 1px solid var(--ks-swatch); border-radius: 4px; background: var(--ks-swatch) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.2l2.6 2.5L12 5.3' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.ks-chart__toggle--out .ks-chart__swatch { --ks-swatch: var(--ks-chart-out); }
+.ks-chart__toggle--level .ks-chart__swatch { --ks-swatch: var(--ks-accent); }
+.ks-chart__toggle[aria-pressed="false"] .ks-chart__swatch { border-color: var(--ks-border-strong); background: var(--ks-surface); }
+.ks-chart__toggle:hover .ks-chart__swatch { border-color: var(--ks-text); }
+.ks-chart__toggle[aria-pressed="true"]:hover .ks-chart__swatch { border-color: var(--ks-swatch); }
 .ks-chart__frame { position: relative; }
 .ks-chart__plot { display: block; width: 100%; height: auto; overflow: visible; }
 .ks-chart__plot:focus { outline: none; }
