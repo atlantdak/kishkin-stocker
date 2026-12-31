@@ -83,7 +83,8 @@ final class RepairService {
 	}
 
 	/**
-	 * Re-runs order line reconciliation and reports the movements it recorded.
+	 * Re-runs order line reconciliation, puts back what version 1.0.4 and older took for the order's refunds on
+	 * WooCommerce 11.4+, and reports the movements it recorded.
 	 *
 	 * @since 1.0.0
 	 *
@@ -106,6 +107,7 @@ final class RepairService {
 		}
 
 		$this->reconciler->reconcile_order( $order );
+		$this->reconciler->release_refund_lines( $order );
 
 		$recorded = array_values(
 			array_filter(

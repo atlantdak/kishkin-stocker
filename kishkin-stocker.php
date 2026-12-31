@@ -3,7 +3,7 @@
  * Plugin Name:          Kishkin Stocker – Materials & Recipe Inventory for WooCommerce
  * Plugin URI:           https://stocker.kishkin.dev/
  * Description:          Track raw materials, define what each product is made of, and let WooCommerce stock update itself as orders use materials up.
- * Version:              1.0.4
+ * Version:              1.0.6
  * Requires at least:    7.0
  * Requires PHP:         8.1
  * Requires Plugins:     woocommerce
@@ -13,14 +13,14 @@
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:          kishkin-stocker
  * WC requires at least: 11.0
- * WC tested up to:      11.3
+ * WC tested up to:      11.4
  *
  * @package Stocker
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'STOCKER_VERSION', '1.0.4' );
+define( 'STOCKER_VERSION', '1.0.6' );
 define( 'STOCKER_API_VERSION', '1.3' );
 define( 'STOCKER_FILE', __FILE__ );
 define( 'STOCKER_DIR', plugin_dir_path( __FILE__ ) );

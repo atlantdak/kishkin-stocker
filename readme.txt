@@ -2,11 +2,11 @@
 Contributors: atlantdak
 Tags: raw materials, bill of materials, shared stock, ingredient inventory, recipe
 Requires at least: 7.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.1
 WC requires at least: 11.0
-WC tested up to: 11.3
-Stable tag: 1.0.4
+WC tested up to: 11.4
+Stable tag: 1.0.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -117,6 +117,14 @@ The files in `build/` are generated from the source in `client/`, which ships in
 
 == Changelog ==
 
+= 1.0.6 =
+* New: “Reconcile an order” (Settings → Tools, or `wp stocker reconcile`) puts back materials that 1.0.4 and older took twice when an order was refunded on WooCommerce 11.4. Run it for each order you refunded there. Skip orders whose materials you already corrected by hand.
+* Tweak: tested from WordPress 7.0 with WooCommerce 11.0 up to WordPress 7.2 with WooCommerce 11.4.
+
+= 1.0.5 =
+* Fix: with WooCommerce 11.4, refunding an order took its materials out of stock a second time.
+* Tweak: tested with WordPress 7.2 and WooCommerce 11.4.
+
 = 1.0.4 =
 * Fix: on the Overview, long translations no longer overlap: column headers, status labels and the "low at" line stay inside their column and the card.
 * Fix: in Materials, Stock history and a material's history, status labels and dates are no longer cut off in long languages.
@@ -143,6 +151,12 @@ The files in `build/` are generated from the source in `client/`, which ships in
 * Initial release: materials, recipes on products and variations, stock counted from materials, order deduction and restore, checkout holds and whole-cart validation, stock history, CSV import and export, low stock emails, REST API, WP-CLI repair tools, HPOS and block checkout support.
 
 == Upgrade Notice ==
+
+= 1.0.6 =
+Important on WooCommerce 11.4: refunds no longer take materials twice, and “Reconcile an order” puts back what was taken. Works with WordPress 7.2.
+
+= 1.0.5 =
+Important on WooCommerce 11.4: refunds no longer take materials out of stock twice. Tested with WordPress 7.2.
 
 = 1.0.4 =
 Layout fixes for translated screens and phones. No data changes.

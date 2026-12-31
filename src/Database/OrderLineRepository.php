@@ -199,6 +199,22 @@ final class OrderLineRepository {
 	}
 
 	/**
+	 * Deletes every row of an order line. Call inside Transaction::run(), after lock().
+	 *
+	 * @since 1.0.6
+	 *
+	 * @param int $order_item_id Order item ID.
+	 *
+	 * @throws DatabaseException When the query fails.
+	 */
+	public function delete_line( int $order_item_id ): void {
+		if ( false === $this->wpdb->delete( $this->table(), array( 'order_item_id' => $order_item_id ), array( '%d' ) ) ) {
+			// phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- driver text for logs and deadlock detection; never shown to shoppers.
+			throw new DatabaseException( 'Could not delete order line: ' . $this->wpdb->last_error );
+		}
+	}
+
+	/**
 	 * Consumption of all lines of an order.
 	 *
 	 * @since 1.0.0

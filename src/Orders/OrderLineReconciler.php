@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace Stocker\Orders;
 
+use Automattic\WooCommerce\Utilities\OrderUtil;
 use Stocker\Contracts\Registrable;
 use Stocker\Database\DeadlockRetry;
 use Stocker\Database\OrderLineRepository;
@@ -237,6 +238,57 @@ final class OrderLineReconciler implements Registrable {
 	}
 
 	/**
+	 * Puts back items consumed by the lines of an order's refunds.
+	 *
+	 * Version 1.0.4 and older counted those lines as sales on WooCommerce 11.4+ (see `snapshot_candidate()`). Runs only
+	 * from the repair tools, never on its own: a merchant may already have corrected the stock by hand. The rows are
+	 * deleted with the return, so a second run finds nothing. Movements carry the order's ID, not the refund's.
+	 *
+	 * @since 1.0.6
+	 *
+	 * @param WC_Order $order Order whose refunds are checked.
+	 *
+	 * @throws \Stocker\Database\DatabaseException When a query fails and cannot be retried.
+	 */
+	public function release_refund_lines( WC_Order $order ): void {
+		foreach ( $order->get_refunds() as $refund ) {
+			foreach ( $refund->get_items() as $line ) {
+				if ( $line instanceof WC_Order_Item_Product && null !== $this->lines->line_kind( $line->get_id() ) ) {
+					$this->release_line( $line->get_id(), $order->get_id() );
+				}
+			}
+		}
+	}
+
+	/**
+	 * Returns everything a line consumed and forgets the line.
+	 *
+	 * @param int $line_id  Order item ID.
+	 * @param int $order_id Order ID recorded in the ledger.
+	 */
+	private function release_line( int $line_id, int $order_id ): void {
+		$this->retry->run(
+			function () use ( $line_id, $order_id ): void {
+				$user_id = get_current_user_id();
+
+				foreach ( $this->lines->lock( $line_id ) as $item_id => $row ) {
+					if ( $row['consumed']->is_zero() ) {
+						continue;
+					}
+
+					try {
+						$this->stock->adjust( $item_id, $row['consumed'], new MovementContext( MovementReason::Restore, $user_id > 0 ? $user_id : null, $order_id, $line_id ) );
+					} catch ( NotFoundException $e ) {
+						Logger::error( sprintf( 'Could not return deleted stock item %1$d for order %2$d', $item_id, $order_id ), $e, array( 'order_id' => $order_id ) );
+					}
+				}
+
+				$this->lines->delete_line( $line_id );
+			}
+		);
+	}
+
+	/**
 	 * Applies WooCommerce's current `_reduced_stock` and `_restock_refunded_items` to one line (spec 2026-09-15 §4.3).
 	 *
 	 * Opens no transaction when there is nothing to do: a line with no snapshot whose product WooCommerce has not
@@ -422,8 +474,8 @@ final class OrderLineReconciler implements Registrable {
 	}
 
 	/**
-	 * Snapshot for a line that has none yet, or null when it needs none: WooCommerce has not reduced it, or its
-	 * product does not count. Runs outside any transaction (filters run here).
+	 * Snapshot for a line that has none yet, or null when it needs none: WooCommerce has not reduced it, it belongs
+	 * to a refund, or its product does not count. Runs outside any transaction (filters run here).
 	 *
 	 * @param WC_Order_Item_Product $line    Order line.
 	 * @param int                   $line_id Order item ID.
@@ -431,6 +483,12 @@ final class OrderLineReconciler implements Registrable {
 	 */
 	private function snapshot_candidate( WC_Order_Item_Product $line, int $line_id ): ?array {
 		if ( ! $this->meta_units( $line_id, '_reduced_stock' )->is_positive() ) {
+			return null;
+		}
+
+		// WooCommerce 11.4+ copies `_reduced_stock` from the order line to the refund's own line. That line consumed
+		// nothing: the refund reaches the order line through `_restock_refunded_items`.
+		if ( 'shop_order_refund' === OrderUtil::get_order_type( $line->get_order_id() ) ) {
 			return null;
 		}
 
